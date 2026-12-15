@@ -879,6 +879,25 @@ function mmParse(j) {   // 墨墨「获取今日学习进度」的返回 → { f
   if (!Number.isFinite(f) || !Number.isFinite(t) || f < 0 || t < 0) return null;
   return { finished: Math.floor(f), total: Math.floor(t), ms: Number.isFinite(ms) && ms > 0 ? Math.round(ms) : 0 };
 }
+const MM_TOKEN_URL = 'https://open.maimemo.com/open/api/v1/tokens/openapi';   // 墨墨开放平台的网页取凭证入口（App 里找不到「开放 API」时用）
+function mmToken(s) {   // 从粘贴的内容里取出墨墨凭证：去掉 Bearer；整段 JSON 或夹着说明文字时，只挑凭证本身
+  s = String(s == null ? '' : s).trim();
+  if (/^[\[{]/.test(s)) {
+    const walk = (o, depth) => {
+      if (!o || typeof o !== 'object' || depth > 5) return '';
+      for (const k of ['token', 'access_token', 'accessToken', 'openapi_token', 'value']) if (typeof o[k] === 'string' && o[k].trim()) return o[k].trim();
+      for (const v of Object.values(o)) { const r = walk(v, depth + 1); if (r) return r; }
+      return '';
+    };
+    try { const r = walk(JSON.parse(s), 0); if (r) s = r; } catch (e) {}
+  }
+  s = s.replace(/^Bearer\s+/i, '').trim();
+  if (/[^\x21-\x7e]/.test(s)) {   // 还有空格或中文：取最长的一段像凭证的字符
+    const m = s.match(/[A-Za-z0-9._~+\/=-]{16,}/g);
+    if (m) s = m.sort((a, b) => b.length - a.length)[0];
+  }
+  return s.replace(/^["']+|["']+$/g, '');
+}
 
 /* ================= 学伴：给别人看的进度摘要（不含备注） ================= */
 const ST_CODE = { done: 'd', partial: 'p', missed: 'x', rest: 'r', leave: 'l', exam: 'e', future: 'f', todo: 't', none: 'n' };
@@ -1106,10 +1125,10 @@ function normalize(s) {
     if ((force || !typing()) && ['today', 'calendar', 'settings', 'buddy'].indexOf(route.view) >= 0) render();
   }
   async function mmBind(token) {
-    token = String(token || '').trim().replace(/^Bearer\s+/i, '');
+    token = mmToken(token);
     mmDraft = token;
     if (!token) { mmErr = '先把凭证粘贴进来'; render(); return; }
-    if (/\s/.test(token) || token.length < 8) { mmErr = '凭证格式不对，请重新复制'; render(); return; }
+    if (/[^\x21-\x7e]/.test(token) || token.length < 8) { mmErr = '没认出凭证，请只复制凭证那一串字母和数字'; render(); return; }
     if (mmBusy) return;
     mmBusy = true; mmErr = ''; render();
     const who = pid, res = await mmCall(token);
@@ -1731,7 +1750,7 @@ function normalize(s) {
         '<div class="act"><button class="btn" data-act="mmRefresh"' + (mmBusy ? ' disabled' : '') + '>' + (mmBusy ? '正在同步…' : '立即同步') + '</button><button class="btn danger" data-act="mmUnbind">解除绑定</button></div>';
     } else {
       h += '<p class="sub full">绑定后，「今日」里背单词任务下面会显示墨墨当天背了多少词、学了多久，背完还能自动打勾。凭证只存在这台设备的这个浏览器里，不会导出到备份，也不会给学伴看。</p>' +
-        '<ol class="plain sub full"><li>打开墨墨背单词 App：我的 → 更多设置 → 实验功能 → 开放 API，复制凭证（token）。</li><li>在墨墨里打开自动同步，这里才读得到当天的进度。</li><li>把凭证粘贴到下面，点「绑定」。</li></ol>' +
+        '<ol class="plain sub full"><li>复制墨墨的开放 API 凭证（token），两种方式任选一种：<br>· 墨墨背单词 App：我的 → 更多设置 → 实验功能 → 开放 API；<br>· App 里找不到的话，在这台设备上点<a class="link" id="mm-web" href="' + MM_TOKEN_URL + '" target="_blank" rel="noopener">网页获取凭证</a>，登录墨墨账号后复制页面上的凭证。页面上内容多也没关系，整段粘贴过来，这里会自己挑出凭证。</li><li>在墨墨里打开自动同步，这里才读得到当天的进度。</li><li>把凭证粘贴到下面，点「绑定」。凭证等于你墨墨账号的钥匙，别发给别人。</li></ol>' +
         '<form class="full inline-form" id="mm-form" novalidate><input type="password" id="mm-token" autocomplete="off" spellcheck="false" placeholder="粘贴墨墨开放 API 凭证" aria-label="墨墨开放 API 凭证" value="' + esc(mmDraft) + '">' +
         '<button class="btn primary" type="submit"' + (mmBusy ? ' disabled' : '') + '>' + (mmBusy ? '正在验证…' : '绑定') + '</button></form>';
     }
