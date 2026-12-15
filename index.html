@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="雅思打卡">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>雅思打卡</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232370cd'/%3E%3Cpath d='M9 16.5l4.8 4.8L23 11.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--line:#e7e7e7;--line2:#c2c2c2;
+  --accent:#257de0;--accent-ink:#1b64be;--accent-track:#cce3fd;--accent-wash:#eef5fe;--btn:#2370cd;--crit:#dc3c3d;--crit-ink:#c22f30;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--line2:#474747;
+    --accent:#338ced;--accent-ink:#6aabf1;--accent-track:#1f3248;--accent-wash:#14263d;--btn:#2370cd;--crit:#dc3c3d;--crit-ink:#f07778;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--line2:#474747;
+  --accent:#338ced;--accent-ink:#6aabf1;--accent-track:#1f3248;--accent-wash:#14263d;--btn:#2370cd;--crit:#dc3c3d;--crit-ink:#f07778;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;touch-action:manipulation}
+h1,h2,h3,p,dl,dd{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main:focus{outline:none}
+
+/* 顶栏与导航 */
+.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.logo{width:26px;height:26px;border-radius:8px;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:15px}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tabs a{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:15px}
+.tabs a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{background:var(--accent-wash);color:var(--accent-ink);font-weight:600}
+main{max-width:960px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+@media (max-width:640px){
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs a{flex-direction:column;gap:2px;font-size:11.5px;padding:4px 10px}
+  .tabs a svg{width:22px;height:22px}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+
+/* 通用 */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.page{font-size:24px;margin-bottom:16px}
+.sec{font-size:16px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+.sec .cnt{font-size:13px;font-weight:400;color:var(--ink2)}
+.sub{color:var(--ink2);font-size:14px}
+.hint{color:var(--ink2);font-size:13.5px;margin:10px 0}
+.empty{color:var(--ink2);padding:18px 0}
+.foot{margin-top:14px;font-size:14px;color:var(--ink2)}
+.banner{background:var(--accent-wash);border:1px solid var(--accent-track);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.banner.sim{margin:0 0 16px}
+.banner .link{margin-left:8px}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--accent-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.btn{font:inherit;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);padding:9px 16px;cursor:pointer}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+.btn.big{width:100%;padding:14px;font-size:17px;margin-top:4px}
+.btn.danger{color:var(--crit-ink);border-color:var(--crit);font-weight:600}
+.btn:disabled{background:var(--line);border-color:var(--line);color:var(--ink2);cursor:not-allowed}
+.err{color:var(--crit-ink);font-weight:600;font-size:14px;margin-top:8px}
+.meter{height:8px;border-radius:999px;background:var(--accent-track);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--page);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:20;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+/* 今日 */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.hero h1{font-size:30px;line-height:1.2}
+.hero h1 span{font-size:17px;font-weight:400;color:var(--ink2);margin-left:6px}
+.hero .sub{margin-top:6px;max-width:560px}
+.h-stats{display:flex;gap:22px}
+.h-stats dt{font-size:12.5px;color:var(--ink2)}
+.h-stats dd{font-size:24px;font-weight:600;line-height:1.2}
+.h-stats small{font-size:13px;font-weight:400;color:var(--ink2)}
+.prog{padding:12px 16px;margin-top:12px}
+.prog-t{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.prog-t b{color:var(--ink);font-size:16px}
+.tasks{list-style:none;margin:12px 0;padding:0;overflow:hidden}
+.tasks li{position:relative}
+.tasks li + li{border-top:1px solid var(--line)}
+.task{display:flex;gap:14px;padding:14px 16px;cursor:pointer;align-items:flex-start}
+.task input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line2);margin-top:1px;display:grid;place-items:center;transition:background .12s,border-color .12s}
+.task input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.task input:checked + .box::after{content:"";width:12px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-1.5px) rotate(-45deg)}
+.task input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
+.task.on .tt{color:var(--ink2);text-decoration:line-through}
+.task.lock{cursor:default}
+.task.lock .box{background:var(--line);border-color:var(--line)}
+.tb{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tm{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:12px;line-height:20px;color:var(--ink2);white-space:nowrap}
+.chip.cur{border-color:var(--accent);color:var(--accent-ink)}
+.tt{font-weight:600}
+.td{font-size:13.5px;color:var(--ink2)}
+.checked{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.checked > div:nth-child(2){flex:1}
+.ck-badge{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.note{display:block;margin-top:16px}
+.note span{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:6px}
+textarea,input[type=text],input[type=date],input[type=number],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:64px}
+.rest{padding:22px 18px;margin-top:14px}
+.rest h2{font-size:20px;margin-bottom:6px}
+.rest p{color:var(--ink2);margin-bottom:10px}
+
+/* 日历 */
+.cal-wrap{display:grid;gap:24px}
+@media (min-width:860px){.cal-wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr);align-items:start}}
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-head h1{font-size:20px;flex:1}
+.cal-head .btn{padding:6px 12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .hd{text-align:center;font-size:12px;color:var(--ink2);padding:2px 0}
+.cell{height:58px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;color:var(--ink);cursor:pointer;padding:2px}
+.cell.out{background:transparent;border-color:transparent;color:var(--ink2)}
+.cell.out .mk{opacity:.45}
+.cell.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cell.sel{background:var(--accent-wash)}
+.cell .n{font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums}
+.mk{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;line-height:1}
+.mk-done{background:var(--accent);color:#fff;font-weight:700}
+.mk-part{background:conic-gradient(var(--accent) calc(var(--p) * 1%),var(--accent-track) 0)}
+.mk-miss{color:var(--crit);border:1.5px solid var(--crit);font-size:10px;font-weight:700}
+.mk-txt{color:var(--ink2)}
+.mk-flag{border:1.5px solid var(--ink2);border-radius:6px;color:var(--ink);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+.legend > span{display:inline-flex;align-items:center;gap:5px}
+.dp-head{margin-bottom:4px}
+.dp-head h2{font-size:20px}
+
+/* 统计 */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile.hero-tile{grid-column:1 / -1}
+@media (min-width:760px){.tiles{grid-template-columns:1.5fr repeat(4,1fr)}.tile.hero-tile{grid-column:auto}}
+.t-l{font-size:13px;color:var(--ink2)}
+.t-v{font-size:28px;font-weight:600;line-height:1.25}
+.t-v.big{font-size:52px;line-height:1.1}
+.t-v small{font-size:14px;font-weight:400;color:var(--ink2)}
+.t-s{font-size:12.5px;color:var(--ink2)}
+.rows{display:grid;gap:12px;padding:14px 16px}
+.row{display:grid;grid-template-columns:minmax(110px,190px) 1fr auto;gap:12px;align-items:center;font-size:14px}
+.r-l small{display:block;color:var(--ink2);font-size:12.5px}
+.r-v{color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:110px;text-align:right}
+@media (max-width:560px){.row{grid-template-columns:1fr auto}.row .meter{grid-column:1 / -1;grid-row:2}.r-v{min-width:0}}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:16px}
+@media (min-width:760px){.form{grid-template-columns:repeat(3,1fr)}}
+.form label{font-size:13.5px;color:var(--ink2);display:grid;gap:5px}
+.form .full{grid-column:1 / -1}
+.form .act{grid-column:1 / -1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tbl-wrap{overflow-x:auto;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{font-weight:600;color:var(--ink2);font-size:13px}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+
+/* 计划 */
+.phase{padding:16px;margin-bottom:12px}
+.phase h3{font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phase .sub{margin:2px 0 8px}
+.phase dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px}
+.phase dt{color:var(--ink2);white-space:nowrap}
+.plain{margin:0;padding-left:20px;font-size:14.5px}
+.plain li{margin:4px 0}
+details.card{padding:0 16px;margin-bottom:8px}
+details.card summary{cursor:pointer;padding:12px 0;font-weight:600}
+details.card .tbl-wrap{margin:0 0 10px}
+.tbl.wrap td{white-space:normal}
+.tbl.wrap td:first-child{min-width:150px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="logo" aria-hidden="true">✓</span>雅思打卡</div>
+    <nav class="tabs" aria-label="主导航">
+      <a href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>今日</span></a>
+      <a href="#calendar" data-view="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>日历</span></a>
+      <a href="#stats" data-view="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg><span>统计</span></a>
+      <a href="#plan" data-view="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>计划</span></a>
+      <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>设置</span></a>
+    </nav>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="logic">
+'use strict';
+/* ================= 日期工具（日期一律用 YYYY-MM-DD 字符串） ================= */
+const DAY_MS = 86400000;
+function parseD(s) { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+function fmtD(dt) { return dt.toISOString().slice(0, 10); }
+function addD(s, n) { return fmtD(new Date(parseD(s).getTime() + n * DAY_MS)); }
+function diffD(a, b) { return Math.round((parseD(a) - parseD(b)) / DAY_MS); }
+function dow(s) { return parseD(s).getUTCDay(); }
+function isDate(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = parseD(s);
+  return !isNaN(d) && fmtD(d) === s;
+}
+function localToday(now) {
+  const d = now || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function weekStart(s) { return addD(s, -dow(s)); }
+
+/* ================= 计划配置 ================= */
+const REST_DOW = 6;    // 周六休息
+const REVIEW_DOW = 5;  // 周五复习
+const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+const DEFAULT_CFG = { start: '2027-01-01', p2: '2027-06-01', p3: '2027-12-01', p4: '2028-04-01', exam: '2028-06-17', theme: 'auto' };
+const PHASES = [
+  null,
+  { n: 1, name: '打基础', goal: '词汇到 3500，补完基础语法，纠正发音', split: '词汇 1h · 语法 1h · 听力跟读 1h · 课文精读 1h' },
+  { n: 2, name: '提升过渡', goal: '词汇到 6000，能读懂中等文章，认识雅思题型', split: '词汇 0.5h · 听力 1h · 阅读 1h · 写作 1h · 口语 0.5h' },
+  { n: 3, name: '雅思专项', goal: '四科分题型突破，单科接近目标分', split: '听力 1h · 阅读 1h · 写作 1h · 口语 0.5h · 词汇与错题 0.5h' },
+  { n: 4, name: '模考冲刺', goal: '稳定发挥，查漏补缺', split: '周日、周三整套模考；周一、周四复盘；周二专项' },
+];
+const CAT = { vocab: '词汇', grammar: '语法', listen: '听力', read: '阅读', write: '写作', speak: '口语', review: '复习', mock: '模考', prep: '准备' };
+const TYPE_LABEL = { study: '学习日', review: '周复习', mock: '模考日', replay: '复盘日', focus: '专项日', diag: '摸底测试', cp1: '检查点', cp2: '检查点', cp3: '检查点', preexam: '考前一天', rest: '休息日', exam: '考试日', before: '未开始', after: '已结束' };
+
+function validateCfg(c) {
+  for (const k of ['start', 'p2', 'p3', 'p4', 'exam']) if (!isDate(c[k])) return '有日期没填或格式不对';
+  if (!(c.start < c.p2 && c.p2 < c.p3 && c.p3 < c.p4 && c.p4 < c.exam)) return '日期要按先后顺序：开始 → 阶段 2 → 阶段 3 → 阶段 4 → 考试';
+  return '';
+}
+function phaseStart(cfg, n) { return [null, cfg.start, cfg.p2, cfg.p3, cfg.p4][n]; }
+function phaseEnd(cfg, n) { return n === 4 ? cfg.exam : addD([null, cfg.p2, cfg.p3, cfg.p4][n], -1); }
+function phaseOf(date, cfg) {
+  if (date < cfg.start) return 0;
+  if (date > cfg.exam) return 5;
+  if (date >= cfg.p4) return 4;
+  if (date >= cfg.p3) return 3;
+  if (date >= cfg.p2) return 2;
+  return 1;
+}
+function firstStudyDay(cfg) { let d = cfg.start; while (dow(d) === REST_DOW) d = addD(d, 1); return d; }
+/* 检查点：阶段 1–3 各自最后一个周五 */
+function checkpointDate(cfg, n) {
+  let d = phaseEnd(cfg, n);
+  const s = phaseStart(cfg, n);
+  while (d >= s && dow(d) !== REVIEW_DOW) d = addD(d, -1);
+  return d >= s && d !== firstStudyDay(cfg) ? d : null;
+}
+function weekNo(date, cfg) { return Math.floor(diffD(weekStart(date), weekStart(cfg.start)) / 7) + 1; }
+
+function dayType(date, cfg) {
+  if (date < cfg.start) return 'before';
+  if (date > cfg.exam) return 'after';
+  if (date === cfg.exam) return 'exam';
+  const w = dow(date);
+  if (w === REST_DOW) return 'rest';
+  if (date === addD(cfg.exam, -1)) return 'preexam';
+  if (date === firstStudyDay(cfg)) return 'diag';
+  for (let n = 1; n <= 3; n++) if (checkpointDate(cfg, n) === date) return 'cp' + n;
+  if (w === REVIEW_DOW) return 'review';
+  if (phaseOf(date, cfg) === 4) return (w === 0 || w === 3) ? 'mock' : (w === 2 ? 'focus' : 'replay');
+  return 'study';
+}
+
+/* ================= 真题分配 ================= */
+function bookTests(from, to) { const a = []; for (let b = from; b <= to; b++) for (let t = 1; t <= 4; t++) a.push({ b, t }); return a; }
+function tn(x) { return '剑 ' + x.b + ' Test ' + x.t; }
+const DIAG_TEST = { b: 10, t: 1 };                 // 第一天摸底
+const CP2_TEST = { b: 12, t: 3 };                  // 检查点 2 模考
+const CP3_TEST = { b: 12, t: 4 };                  // 检查点 3 模考
+const P2_READ = bookTests(10, 12).filter(x => !(x.b === 10 && x.t === 1) && !(x.b === 12 && x.t >= 3)); // 阶段 2 精读，9 套
+const P3_LISTEN = P2_READ.concat(bookTests(13, 16)); // 阶段 3 听力，25 套
+const P3_READ = bookTests(13, 16);                   // 阶段 3 阅读，16 套
+const P3_WRITE = P3_LISTEN;                          // 阶段 3 写作题目，25 套
+const P4_MOCK = bookTests(17, 20);                   // 阶段 4 模考，16 套
+
+/* ================= 每日任务模板 ================= */
+function T(id, cat, min, title, detail) { return { id, cat, min, title, detail: detail || '' }; }
+function M(id, cat, min, track, make) { return { id, cat, min, track, make }; }
+function newIdx(i) { return i - Math.floor(i / 3); }   // 每 3 次里第 3 次是复盘，其余做新题
+
+const TPL = {
+  diag() {
+    const n = tn(DIAG_TEST);
+    return [
+      T('dg-l', 'mock', 40, '摸底 · 听力：' + n, '按考试要求一口气做完，不暂停、不回放。'),
+      T('dg-r', 'mock', 60, '摸底 · 阅读：' + n, '严格计时 60 分钟。看不懂很正常，这只是记录起点。'),
+      T('dg-w', 'write', 40, '摸底 · 写作：试写一篇 Task 2', '题目用 ' + n + ' 的 Task 2，能写多少写多少，保存下来留作以后对比。'),
+      T('dg-s', 'speak', 20, '摸底 · 口语：录一段自我介绍', '用英语介绍自己、家乡和为什么考雅思，录音留档。'),
+      T('dg-score', 'review', 40, '对答案，把分数记到「统计」页', '听力、阅读填答对题数，会自动换算成分数。'),
+      T('dg-setup', 'prep', 40, '设置背词 App，通读本周任务', '每日新词设为 30 个；翻一遍「计划」页，确认书和 App 都已备齐。'),
+    ];
+  },
+  study1() {
+    return [
+      T('vocab', 'vocab', 60, '背单词：30 个新词 + 当日复习', '用墨墨背单词，词书按 高中 → 四级 的顺序；先清完待复习，再学新词。'),
+      M('grammar', 'grammar', 60, 'p1.grammar', i => i < 58
+        ? { title: '语法：《剑桥初级英语语法》第 ' + (2 * i + 1) + (2 * i + 2 <= 115 ? '–' + (2 * i + 2) : '') + ' 单元', detail: '左页看讲解，右页做练习，对完答案把错题标出来。单元编号以你手里的版本为准。' }
+        : { title: '语法二刷：重做标记过的错题', detail: '红皮书已学完。重做错题，再做书后的 Additional Exercises。' }),
+      M('listen', 'listen', 60, 'p1.listen', i => i < 10
+        ? { title: '发音：音标学习（第 ' + (i + 1) + ' / 10 次）', detail: '《赖世雄美语音标》配 BBC Learning English 的发音视频，每个音跟读到准为止。' }
+        : i < 106
+          ? { title: '跟读：《新概念英语 2》第 ' + (i - 9) + ' 课', detail: '用每日英语听力：先盲听 2 遍 → 逐句跟读 → 影子跟读，直到不看原文能听懂。' }
+          : { title: '跟读复习：自选一篇已学课文', detail: '挑一篇之前读得不顺的课文做影子跟读。' }),
+      M('read', 'read', 60, 'p1.read', i => i < 96
+        ? { title: '精读：《新概念英语 2》第 ' + (i + 1) + ' 课', detail: '逐句弄懂，查生词，标出语法点；读熟后尽量背下来。' }
+        : { title: '精读复习：默写一篇已学课文', detail: '新概念 2 已学完。挑一篇重点课文默写，对照原文改错。' }),
+    ];
+  },
+  review1() {
+    return [
+      T('rv-vocab', 'review', 60, '复习本周单词', '把墨墨的待复习清零；反复记不住的词抄到错题本。'),
+      T('rv-grammar', 'review', 60, '语法错题重做', '重做本周做错的练习，仍然错的打星号，下周再做。'),
+      T('rv-listen', 'review', 60, '重听本周课文', '本周学的课文不看原文各听一遍，听不懂的句子回去跟读。'),
+      T('rv-test', 'review', 60, '周小测 + 整理错题本', '默写本周课文里的 20 个重点句，对照原文批改；把错误整理进错题本。'),
+    ];
+  },
+  cp1() {
+    return [
+      T('cp-vocab', 'review', 30, '检查点 · 词汇量测试', '用背词 App 自带的词汇量测试，目标约 3500 词。'),
+      T('cp-nce', 'review', 90, '检查点 · 新概念 2 抽查', '随机抽 10 课，看中文提示复述或默写，统计能顺利完成几课。'),
+      T('cp-grammar', 'review', 60, '检查点 · 语法自测', '做红皮书后的 Additional Exercises，统计正确率。'),
+      T('cp-decide', 'prep', 60, '记录结果，决定是否延长阶段 1', '达标线：约 3500 词，新概念 2 学完。没达标就在「设置」里把阶段 2 的开始日期往后推 2–4 周。'),
+    ];
+  },
+  study2() {
+    return [
+      T('vocab', 'vocab', 30, '背单词：20 个新词 + 当日复习', '词书换成雅思核心词（绿宝书乱序版）。'),
+      T('listen', 'listen', 60, '听力：语料库听写 30 分钟 + BBC 精听 30 分钟', '王陆《语料库》按第 3 → 4 → 5 → 11 章的顺序接着上次往下听写，全部过完后从头二刷。BBC 6 Minute English 一期：盲听 → 逐句听写 → 对文本 → 跟读。'),
+      M('read', 'read', 60, 'p2.read', i => {
+        if (i < 60) return { title: '精读：《新概念英语 3》第 ' + (i + 1) + ' 课', detail: '逐句分析长难句，整理生词和词组；读熟，能复述大意。' };
+        const p = i - 60, k = Math.floor(p / 2);
+        if (k < P2_READ.length * 3) {
+          const name = tn(P2_READ[Math.floor(k / 3)]) + ' Passage ' + (k % 3 + 1);
+          return p % 2 === 0
+            ? { title: '阅读：' + name + '（不计时）', detail: '先自己做完全部题目再对答案，中途不查词典；记下花了多长时间。' }
+            : { title: '精读：' + name, detail: '把上次做的这篇逐句读懂，每道错题找到原文定位句，整理题目和原文的同义替换。' };
+        }
+        return { title: '阅读复习：重读错得最多的剑雅文章', detail: '剑 10–12 的精读篇目已做完。重读错得多的文章，复习同义替换本。' };
+      }),
+      M('write', 'write', 60, 'p2.write', i => {
+        const g = i < 145 ? ' + 中级语法第 ' + (i + 1) + ' 单元' : '';
+        return i < 65
+          ? { title: '写作：句子翻译 10 句' + g, detail: '顾家北《手把手教你雅思写作》的句子翻译：先自己译，再对照答案逐句改错。语法用《剑桥中级英语语法》（蓝皮）。' }
+          : { title: '写作：写 1 个主体段' + g, detail: '按顾家北书里的话题写一个主体段（观点 → 解释 → 举例，约 100 词），对照范文修改。' };
+      }),
+      T('speak', 'speak', 30, '口语：Part 1 话题 1 个并录音', '从雅思哥当季题库选一个话题，每题答 2–3 句；录音回听，改掉卡顿和语法错误。'),
+    ];
+  },
+  review2() {
+    return [
+      T('rv-vocab', 'review', 60, '复习本周单词和语料库错词', '墨墨待复习清零；语料库里听写错的词再听写一遍。'),
+      T('rv-listen', 'review', 45, '重听本周的 BBC 和听写错句', '不看文本重听本周精听过的材料，仍听不出的句子做跟读。'),
+      T('rv-read', 'review', 45, '重读本周精读文章', '快速重读本周的文章，复习同义替换本和生词。'),
+      M('rv-write', 'review', 60, 'p2.write', i => ({
+        title: '修改本周写作' + (i < 145 ? ' + 中级语法第 ' + (i + 1) + ' 单元' : ''),
+        detail: '把本周译错、写错的句子全部重写一遍，归纳错误类型' + (i < 145 ? '；再学一个蓝皮语法单元。' : '。'),
+      })),
+      T('rv-speak', 'speak', 30, '口语：本周话题串讲并录音', '把本周练过的 Part 1 话题连续答一遍，和周初的录音对比。'),
+    ];
+  },
+  cpMock(test, target) {
+    const n = tn(test);
+    return [
+      T('cp-l', 'mock', 40, '检查点模考 · 听力：' + n, '严格按考试流程，不暂停、不回放。'),
+      T('cp-r', 'mock', 60, '检查点模考 · 阅读：' + n, '60 分钟内完成三篇并填好答案。'),
+      T('cp-w', 'mock', 60, '检查点模考 · 写作：Task 1 + Task 2', '共 60 分钟：小作文 20 分钟，大作文 40 分钟。'),
+      T('cp-s', 'mock', 20, '检查点模考 · 口语：Part 1–3 录音', '对着这套题的口语题目完整说一遍并录音。'),
+      T('cp-score', 'review', 60, '对答案、估分，记到「统计」页', '达标线：' + target + '。没达标就在「设置」里把下一阶段的开始日期往后推 2–4 周。'),
+    ];
+  },
+  study3(w) {
+    let wr;
+    if (w === 0 || w === 3) {
+      wr = M('write', 'write', 60, 'p3.w1', i => i < P3_WRITE.length
+        ? { title: '写作：小作文 · ' + tn(P3_WRITE[i]) + ' Task 1（限时 20 分钟）', detail: '写完送批改（老师或 AI），再对照 Simon 的同类型范文，抄下 3 个能直接用的表达。' }
+        : { title: '写作：小作文 · 近期考题 1 篇（限时 20 分钟）', detail: '题目从雅思哥的近期考题里选；写完送批改，对照同类型范文。' });
+    } else if (w === 1 || w === 4) {
+      wr = M('write', 'write', 60, 'p3.w2', i => i < P3_WRITE.length
+        ? { title: '写作：大作文 · ' + tn(P3_WRITE[i]) + ' Task 2（限时 40 分钟）', detail: '先花 5 分钟列提纲再写；写完送批改，按意见改写最弱的一段。' }
+        : { title: '写作：大作文 · 近期考题 1 篇（限时 40 分钟）', detail: '题目从雅思哥的近期考题里选；先列提纲再写，写完送批改。' });
+    } else {
+      wr = T('write', 'write', 60, '写作复盘：重写本周最弱的一篇', '按批改意见整篇重写，把反复出现的错误记进「常犯错误」清单。');
+    }
+    return [
+      M('listen', 'listen', 60, 'p3.listen', i => {
+        if (i % 3 === 2) return { title: '听力复盘：错题重听 + 语料库听写', detail: '重听前两次做错的题，直到能听出答案句；再用语料库听写 20 分钟。' };
+        const n = newIdx(i), k = Math.floor(n / 2);
+        return k < P3_LISTEN.length
+          ? { title: '听力：' + tn(P3_LISTEN[k]) + (n % 2 === 0 ? ' Part 1–2' : ' Part 3–4') + '（计时）', detail: '按考试节奏做完再对答案；每道错题逐句精听，记下没听出来的词和干扰项。' }
+          : { title: '听力二刷：重做错得最多的一套', detail: '阶段 3 的听力真题已做完。挑错得最多的一套重做，对比两次的错题。' };
+      }),
+      M('read', 'read', 60, 'p3.read', i => {
+        if (i % 3 === 2) return { title: '阅读复盘：按题型重做错题', detail: '把前两篇的错题按题型归类重做，参考《阅读真经总纲》对应题型的解法；整理同义替换。' };
+        const n = newIdx(i);
+        return n < P3_READ.length * 3
+          ? { title: '阅读：' + tn(P3_READ[Math.floor(n / 3)]) + ' Passage ' + (n % 3 + 1) + '（限时 20 分钟）', detail: '计时做完再对答案；每道错题找到原文定位句，写下错因：定位错、理解错，还是同义替换没认出。' }
+          : { title: '阅读二刷：重做错得最多的文章', detail: '阶段 3 的阅读真题已做完。挑错得最多的文章限时重做。' };
+      }),
+      wr,
+      M('speak', 'speak', 30, 'p3.speak', i => i % 2 === 0
+        ? { title: '口语：Part 2 话题 1 个并录音', detail: '题目来自雅思哥当季题库：准备 1 分钟，说 2 分钟。回听录音，补上卡壳处的表达后再说一遍。' }
+        : { title: '口语：Part 3 追问练习', detail: '接上次的 Part 2 话题，练 4–5 个延伸问题，每题说 4–6 句：观点 → 原因 → 例子。' }),
+      T('vocab', 'vocab', 30, '词汇与错题：15 个新词 + 翻错题本', '新词来自真题里的生词；把听力、阅读的错题本翻一遍。'),
+    ];
+  },
+  review3() {
+    return [
+      T('rv-speak', 'speak', 60, '口语对练：完整模拟一次 Part 1–3', '找考友、陪练或 AI 当考官，全程录音；回听后记下 3 个要改的问题。'),
+      T('rv-lr', 'review', 90, '听力 + 阅读：本周错题全部重做', '重做本周所有错题，仍然错的抄进错题本。'),
+      T('rv-write', 'review', 60, '写作：整理本周批改意见', '把本周作文的批改意见汇总，更新「常犯错误」清单，背 5 个高分表达。'),
+      T('rv-vocab', 'review', 30, '复习本周单词和同义替换本', ''),
+    ];
+  },
+  mock() {
+    const name = c => { const i = c.idx('p4.mock'); return i < P4_MOCK.length ? tn(P4_MOCK[i]) : '二刷错得最多的一套'; };
+    return [
+      M('mk-l', 'mock', 40, 'p4.mock', (i, c) => ({ title: '模考 · 听力：' + name(c), detail: '严格按考试流程，不暂停、不回放。' })),
+      M('mk-r', 'mock', 60, null, (i, c) => ({ title: '模考 · 阅读：' + name(c), detail: '60 分钟内完成三篇并填好答案。' })),
+      T('mk-w', 'mock', 60, '模考 · 写作：Task 1 + Task 2', '共 60 分钟：小作文 20 分钟，大作文 40 分钟。考机考就在电脑上打字。'),
+      T('mk-s', 'mock', 20, '模考 · 口语：Part 1–3 录音', '对着这套题的口语题目完整说一遍并录音。'),
+      T('mk-score', 'review', 60, '对答案、估分，记到「统计」页', '听力、阅读填答对题数；写作、口语按评分标准或批改结果估分。'),
+    ];
+  },
+  replay() {
+    const prev = c => { const i = c.last('p4.mock'); return i >= 0 && i < P4_MOCK.length ? tn(P4_MOCK[i]) : '上一套模考'; };
+    return [
+      M('rp-l', 'listen', 60, null, (i, c) => ({ title: '复盘 · 听力：' + prev(c) + ' 的错题精听', detail: '每道错题逐句听到能写出答案句；统计错在哪个 Part、哪种题型。' })),
+      M('rp-r', 'read', 60, null, (i, c) => ({ title: '复盘 · 阅读：' + prev(c) + ' 的错题分析', detail: '每道错题找到定位句，写下错因；整理同义替换。' })),
+      T('rp-w', 'write', 60, '复盘 · 写作：重写模考作文', '按批改意见或范文，把两篇里较弱的一篇整篇重写。'),
+      T('rp-s', 'speak', 30, '复盘 · 口语：重录卡壳的题', '回听模考录音，把说得不顺的题补充素材后重录。'),
+      T('rp-v', 'vocab', 30, '词汇：复习 + 同义替换本', ''),
+    ];
+  },
+  focus() {
+    return [
+      T('sp-w2', 'write', 60, '写作：大作文 1 篇（限时 40 分钟）', '题目从雅思哥的近期考题里选；写完送批改。'),
+      T('sp-w1', 'write', 45, '写作：小作文 1 篇（限时 20 分钟）+ 范文', '写完对照同类型范文，补上漏掉的数据特征或概述句。'),
+      T('sp-s', 'speak', 60, '口语：当季题库 Part 2 串题 3 个 + Part 3', '用一个素材套多个话题；每个话题录音一遍。'),
+      T('sp-weak', 'review', 45, '听力 / 阅读：最弱题型专项练习', '根据最近两套模考的错题统计，挑错得最多的题型集中练。'),
+      T('sp-v', 'vocab', 30, '词汇：复习 + 同义替换本', ''),
+    ];
+  },
+  review4() {
+    return [
+      T('rv-speak', 'speak', 60, '口语对练：完整模拟一次 Part 1–3', '找考友、陪练或 AI 当考官，全程录音；回听后记下 3 个要改的问题。'),
+      T('rv-err', 'review', 90, '本周两套模考的错题再过一遍', '只看仍然会错的题；更新错题本。'),
+      T('rv-write', 'review', 60, '写作：复习「常犯错误」清单和常用表达', '清单上的每个错误各造一个正确的句子；过一遍大小作文的结构。'),
+      T('rv-vocab', 'review', 30, '复习本周单词和同义替换本', ''),
+    ];
+  },
+  preexam() {
+    return [
+      T('pe-err', 'review', 60, '翻一遍错题本和「常犯错误」清单', '今天不做新题。'),
+      T('pe-s', 'speak', 30, '口语：把准备好的素材过一遍', '每个话题说一遍即可，不用录音。'),
+      T('pe-prep', 'prep', 30, '检查证件、考试时间和考场路线', '带上报名用的有效证件；确认时间和地点；早点休息。'),
+    ];
+  },
+};
+
+function templateFor(date, cfg) {
+  const type = dayType(date, cfg);
+  switch (type) {
+    case 'diag': return TPL.diag();
+    case 'cp1': return TPL.cp1();
+    case 'cp2': return TPL.cpMock(CP2_TEST, '听力、阅读约 5 分');
+    case 'cp3': return TPL.cpMock(CP3_TEST, '听力、阅读 6–6.5 分');
+    case 'preexam': return TPL.preexam();
+    case 'review': return TPL['review' + phaseOf(date, cfg)]();
+    case 'mock': return TPL.mock();
+    case 'replay': return TPL.replay();
+    case 'focus': return TPL.focus();
+    case 'study': return TPL['study' + phaseOf(date, cfg)](dow(date));
+    default: return [];
+  }
+}
+
+/* ================= 进度：带课次的任务总是取「还没做的最小课次」，缺卡、请假、补卡都不会跳课或重复 ================= */
+const _trackCache = new Map();
+function tracksOn(date, cfg) {
+  const key = cfg.start + cfg.p2 + cfg.p3 + cfg.p4 + cfg.exam + date;
+  let v = _trackCache.get(key);
+  if (!v) {
+    v = templateFor(date, cfg).filter(t => t.track).map(t => t.track);
+    if (_trackCache.size > 6000) _trackCache.clear();
+    _trackCache.set(key, v);
+  }
+  return v;
+}
+function dayTracks(date, state) {   // 这一天排了哪些带课次的内容
+  const rec = state.days[date];
+  if (rec && rec.tasks) return rec.tasks.filter(t => t.track).map(t => t.track);
+  return tracksOn(date, state.cfg);
+}
+function slotsBetween(track, from, to, state) {   // [from, to) 内这项内容排了几次，请假的日子不算
+  let n = 0;
+  for (let d = from; d < to; d = addD(d, 1)) {
+    const rec = state.days[d];
+    if (!(rec && rec.leave) && dayTracks(d, state).indexOf(track) >= 0) n++;
+  }
+  return n;
+}
+function buildProgress(state) {   // track -> { set: 已完成的课次, log: [[日期, 课次], ...] }
+  const map = {};
+  for (const d of Object.keys(state.days)) {
+    const rec = state.days[d];
+    if (!rec.tasks) continue;
+    for (const t of rec.tasks) {
+      if (!t.track || !rec.done[t.id] || typeof t.idx !== 'number') continue;
+      const p = map[t.track] || (map[t.track] = { set: new Set(), log: [] });
+      p.set.add(t.idx);
+      p.log.push([d, t.idx]);
+    }
+  }
+  return map;
+}
+function nthMissing(set, k) {   // 还没完成的课次里，从小到大第 k 个（k 从 1 数）
+  let i = -1;
+  while (k > 0) { i++; if (!set || !set.has(i)) k--; }
+  return i;
+}
+function trackCtx(date, state, today, progress) {
+  const rec = state.days[date];
+  const own = {};   // 这一天已经勾掉的课次
+  if (rec && rec.tasks) for (const t of rec.tasks) if (t.track && rec.done[t.id] && typeof t.idx === 'number') own[t.track] = t.idx;
+  const from = today < state.cfg.start ? state.cfg.start : today;
+  function ahead(track) {   // 预览以后的日子时用：从今天到那一天之前，还有几次排在前面
+    let n = slotsBetween(track, from, date, state);
+    const tr = state.days[today];
+    if (n && tr && !tr.leave && tr.tasks && tr.tasks.some(t => t.track === track && tr.done[t.id])) n--;   // 今天那次已经做完
+    return n;
+  }
+  return {
+    idx(track) {   // 这一天该做第几次：过去和今天取「还没做的最小课次」，以后的日子按进度往后推
+      if (own[track] !== undefined) return own[track];
+      return nthMissing(progress[track] && progress[track].set, date > today ? ahead(track) + 1 : 1);
+    },
+    last(track) {   // 这一天之前最近做完的是第几次，没有则 -1
+      const p = progress[track];
+      if (date > today) { const n = ahead(track); if (n > 0) return nthMissing(p && p.set, n); }
+      let best = null;
+      if (p) for (const e of p.log) if (e[0] < date && (!best || e[0] > best[0])) best = e;
+      return best ? best[1] : -1;
+    },
+  };
+}
+
+const NO_TASK_TYPES = ['rest', 'before', 'after', 'exam'];
+function dayLite(date, state) {
+  const rec = state.days[date] || null;
+  let type = dayType(date, state.cfg);
+  const items = rec && rec.tasks ? rec.tasks : templateFor(date, state.cfg);
+  if (items.length && NO_TASK_TYPES.indexOf(type) >= 0) type = 'study';
+  const done = (rec && rec.done) || {};
+  let totalMin = 0, doneMin = 0, doneCount = 0;
+  for (const t of items) { totalMin += t.min; if (done[t.id]) { doneMin += t.min; doneCount++; } }
+  return {
+    date, type, phase: phaseOf(date, state.cfg), items, rec, done, totalMin, doneMin, doneCount, count: items.length,
+    leave: !!(rec && rec.leave), checked: !!(rec && rec.at), at: (rec && rec.at) || null, late: !!(rec && rec.late), note: (rec && rec.note) || '',
+  };
+}
+function resolveDay(date, state, today, progress) {
+  const L = dayLite(date, state);
+  const c = trackCtx(date, state, today, progress || buildProgress(state));
+  const live = t => {
+    const i = t.track ? c.idx(t.track) : undefined;
+    const r = t.make ? t.make(i, c) : t;
+    const o = { id: t.id, cat: t.cat, min: t.min, track: t.track || null, title: r.title, detail: r.detail || '' };
+    if (t.track) o.idx = i;
+    return o;
+  };
+  if (L.rec && L.rec.tasks) {
+    // 已经开始勾选的日子：任务清单定下来不再变；还没勾的课次任务仍按最新进度显示
+    const tpl = {};
+    for (const t of templateFor(date, state.cfg)) tpl[t.id] = t;
+    L.tasks = L.rec.tasks.map(ft => {
+      const src = tpl[ft.id];
+      if (L.done[ft.id] || !src || !src.make || (src.track || null) !== (ft.track || null)) return ft;
+      return Object.assign(live(src), { cat: ft.cat, min: ft.min });
+    });
+  } else {
+    L.tasks = L.items.map(live);
+  }
+  return L;
+}
+
+/* ================= 修改存档（界面只通过这几个函数改数据） ================= */
+function getRec(state, date) { return state.days[date] || (state.days[date] = { done: {}, at: null, late: false, note: '', leave: false }); }
+function pruneRec(state, date) {
+  const r = state.days[date];
+  if (r && !r.at && !r.leave && !r.note && !Object.keys(r.done).length) delete state.days[date];
+}
+function setTask(state, date, id, on, today) {   // 勾选或取消一项任务；没有改动时返回 false
+  if (date > today) return false;
+  if (state.days[date] && state.days[date].leave) return false;
+  const day = resolveDay(date, state, today);
+  const cur = day.tasks.find(t => t.id === id);
+  if (!cur || !!day.done[id] === !!on) return false;
+  const r = getRec(state, date);
+  if (!r.tasks) r.tasks = day.tasks.map(t => Object.assign({}, t));   // 第一次勾选时把当天的任务清单定下来
+  if (on) {
+    r.tasks = r.tasks.map(t => (t.id === id ? Object.assign({}, cur) : t));   // 按勾选时显示的内容记录
+    r.done[id] = true;
+  } else {
+    delete r.done[id];
+    r.at = null; r.late = false;   // 少了一项就不算打卡
+    if (!Object.keys(r.done).length) delete r.tasks;
+  }
+  pruneRec(state, date);
+  return true;
+}
+function checkIn(state, date, today, nowIso) {
+  const L = dayLite(date, state);
+  if (date > today || !L.count || L.doneCount < L.count || L.leave || L.checked) return false;
+  const r = getRec(state, date);
+  r.at = nowIso;
+  r.late = date < today;
+  return true;
+}
+function undoCheckIn(state, date) {
+  const r = state.days[date];
+  if (!r || !r.at) return false;
+  r.at = null; r.late = false;
+  pruneRec(state, date);
+  return true;
+}
+function setLeave(state, date, on) {
+  const L = dayLite(date, state);
+  if (!L.count || L.checked || L.leave === !!on) return false;
+  getRec(state, date).leave = !!on;
+  pruneRec(state, date);
+  return true;
+}
+function setNote(state, date, text) {
+  getRec(state, date).note = String(text).slice(0, 2000);
+  pruneRec(state, date);
+}
+function statusOf(L, today) {
+  if (L.type === 'before' || L.type === 'after') return 'none';
+  if (L.type === 'exam') return 'exam';
+  if (!L.count) return 'rest';
+  if (L.leave) return 'leave';
+  if (L.checked) return 'done';
+  if (L.date > today) return 'future';
+  if (L.doneCount > 0) return 'partial';
+  return L.date === today ? 'todo' : 'missed';
+}
+
+/* ================= 统计 ================= */
+const TRACK_INFO = [
+  { k: 'p1.read', ph: 1, name: '新概念 2 精读', show: i => [Math.min(i, 96), 96, '课'] },
+  { k: 'p1.listen', ph: 1, name: '音标 + 新概念 2 跟读', show: i => [Math.min(i, 106), 106, '次'] },
+  { k: 'p1.grammar', ph: 1, name: '初级语法（红皮）', show: i => [Math.min(2 * i, 115), 115, '单元'] },
+  { k: 'p2.read', ph: 2, name: '新概念 3 + 剑雅精读', show: i => [Math.min(i, 114), 114, '次'] },
+  { k: 'p2.write', ph: 2, name: '中级语法（蓝皮）', show: i => [Math.min(i, 145), 145, '单元'] },
+  { k: 'p3.listen', ph: 3, name: '听力真题', show: i => [Math.min(Math.floor(newIdx(i) / 2), 25), 25, '套'] },
+  { k: 'p3.read', ph: 3, name: '阅读真题', show: i => [Math.min(newIdx(i), 48), 48, '篇'] },
+  { k: 'p3.w1', ph: 3, name: '小作文', show: (i, planned) => [i, Math.max(planned, i), '篇'] },
+  { k: 'p3.w2', ph: 3, name: '大作文', show: (i, planned) => [i, Math.max(planned, i), '篇'] },
+  { k: 'p4.mock', ph: 4, name: '完整模考', show: (i, planned) => [i, Math.max(planned, i), '套'] },
+];
+function computeStats(state, today) {
+  const cfg = state.cfg;
+  const out = { streak: 0, best: 0, checked: 0, required: 0, leave: 0, minutes: 0, phases: [], weeks: [], tracks: [] };
+  const last = today > cfg.exam ? cfg.exam : today;
+  const agg = [null, { req: 0, done: 0 }, { req: 0, done: 0 }, { req: 0, done: 0 }, { req: 0, done: 0 }];
+  const weekMap = {};
+  let run = 0;
+  for (let d = cfg.start; d <= cfg.exam; d = addD(d, 1)) {
+    const L = dayLite(d, state);
+    const req = L.count > 0 && !L.leave;
+    if (req && L.phase >= 1 && L.phase <= 4) { agg[L.phase].req++; if (L.checked) agg[L.phase].done++; }
+    const ws = weekStart(d);
+    if (d <= last) {
+      if (L.count > 0 && L.leave) out.leave++;
+      out.minutes += L.doneMin;
+      const w = weekMap[ws] || (weekMap[ws] = { start: ws, doneMin: 0, totalMin: 0 });
+      w.doneMin += L.doneMin;
+      if (req) w.totalMin += L.totalMin;
+      if (req) {
+        if (L.checked) { out.checked++; out.required++; run++; if (run > out.best) out.best = run; }
+        else if (d !== today) { out.required++; run = 0; }   // 今天还没打卡不算断
+      }
+    } else if (weekMap[ws] && req) {
+      weekMap[ws].totalMin += L.totalMin;   // 本周剩下几天的计划时长
+    }
+  }
+  out.streak = run;
+  for (let n = 1; n <= 4; n++) out.phases.push({ n, start: phaseStart(cfg, n), end: phaseEnd(cfg, n), req: agg[n].req, done: agg[n].done });
+  const cur = weekStart(today);
+  out.weeks = Object.keys(weekMap).sort().slice(-8).reverse().map(k => Object.assign({ current: k === cur }, weekMap[k]));
+  const ph = phaseOf(last, cfg);
+  if (ph >= 1 && ph <= 4 && today >= cfg.start) {
+    const progress = buildProgress(state);
+    const s = phaseStart(cfg, ph), e = addD(phaseEnd(cfg, ph), 1);
+    for (const info of TRACK_INFO) {
+      if (info.ph !== ph) continue;
+      const i = progress[info.k] ? progress[info.k].set.size : 0;
+      const planned = slotsBetween(info.k, s, e, state);
+      const expected = slotsBetween(info.k, s, last, state);
+      const v = info.show(i, planned);
+      out.tracks.push({ name: info.name, value: v[0], total: v[1], unit: v[2], behind: Math.max(0, expected - i) });
+    }
+  }
+  return out;
+}
+
+/* ================= 成绩换算（近似值，各套题略有差别） ================= */
+const L_TABLE = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]];
+const R_TABLE = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]];
+function rawToBand(raw, table) {
+  for (const row of table) if (raw >= row[0]) return row[1];
+  return raw >= 3 ? 2 : raw >= 1 ? 1 : 0;
+}
+function overallBand(l, r, w, s) {
+  if ([l, r, w, s].some(x => typeof x !== 'number' || isNaN(x))) return null;
+  return Math.floor((l + r + w + s) / 4 * 2 + 0.5) / 2;
+}
+
+/* ================= 存档格式 ================= */
+function normalize(s) {
+  const out = { v: 1, cfg: Object.assign({}, DEFAULT_CFG), days: {}, prep: {}, scores: [], lastBackup: null };
+  if (!s || typeof s !== 'object') return out;
+  if (s.cfg && typeof s.cfg === 'object') {
+    const c = {};
+    for (const k of ['start', 'p2', 'p3', 'p4', 'exam']) c[k] = s.cfg[k];
+    if (!validateCfg(c)) Object.assign(out.cfg, c);
+    if (['auto', 'light', 'dark'].indexOf(s.cfg.theme) >= 0) out.cfg.theme = s.cfg.theme;
+  }
+  if (s.days && typeof s.days === 'object') {
+    for (const d of Object.keys(s.days)) {
+      const r = s.days[d];
+      if (!isDate(d) || !r || typeof r !== 'object') continue;
+      const rec = { done: {}, at: typeof r.at === 'string' ? r.at : null, late: !!r.late, note: typeof r.note === 'string' ? r.note : '', leave: !!r.leave };
+      if (r.done && typeof r.done === 'object') for (const k of Object.keys(r.done)) if (r.done[k]) rec.done[k] = true;
+      if (Array.isArray(r.tasks)) {
+        rec.tasks = r.tasks.filter(t => t && typeof t.id === 'string').map(t => {
+          const o = {
+            id: t.id, cat: typeof t.cat === 'string' ? t.cat : 'review', min: Math.max(0, +t.min || 0),
+            track: typeof t.track === 'string' ? t.track : null, title: String(t.title || ''), detail: String(t.detail || ''),
+          };
+          if (o.track && Number.isInteger(t.idx) && t.idx >= 0) o.idx = t.idx;
+          return o;
+        });
+      }
+      out.days[d] = rec;
+    }
+  }
+  if (s.prep && typeof s.prep === 'object') for (const k of Object.keys(s.prep)) if (s.prep[k]) out.prep[k] = true;
+  if (Array.isArray(s.scores)) {
+    const num = x => (typeof x === 'number' && !isNaN(x) ? x : null);
+    for (const r of s.scores) {
+      if (!r || !isDate(r.date)) continue;
+      out.scores.push({ id: String(r.id || Math.random().toString(36).slice(2)), date: r.date, label: String(r.label || ''), lRaw: num(r.lRaw), rRaw: num(r.rRaw), l: num(r.l), r: num(r.r), w: num(r.w), s: num(r.s) });
+    }
+  }
+  if (typeof s.lastBackup === 'string') out.lastBackup = s.lastBackup;
+  return out;
+}
+</script>
+
+<script id="ui">
+(function () {
+  'use strict';
+  const qs = new URLSearchParams(location.search);
+  const SIM = isDate(qs.get('today')) ? qs.get('today') : null;   // 网址加 ?today=2027-01-04 进入预览：假设今天是那一天，操作不保存
+  const STORE_KEY = 'ielts-checkin-v1';
+  const ONLINE_SITE = /^https?:$/.test(location.protocol);   // 作为网站打开（而不是双击本地文件）
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const view = document.getElementById('view');
+  const toastEl = document.getElementById('toast');
+  const VIEWS = { today: viewToday, calendar: viewCalendar, stats: viewStats, plan: viewPlan, settings: viewSettings };
+
+  const PREP = [
+    ['app-vocab', '装好墨墨背单词，选好高中或四级词书'],
+    ['app-listen', '装好每日英语听力和欧路词典'],
+    ['book-grammar', '买《剑桥初级英语语法》（Essential Grammar in Use，红皮）'],
+    ['book-nce', '买《新概念英语 2》，确认有配套音频'],
+    ['book-phon', '准备音标资料：《赖世雄美语音标》或 BBC 的发音视频'],
+    ['book-cam', '准备《剑桥雅思官方真题集 10》，第一天摸底要用'],
+    ['notebook', '准备一个错题本，纸质或电子都行'],
+    ['time', '定好每天固定的 4 小时学习时段'],
+  ];
+  const BANNERS = {
+    diag: '第一天先摸底：做一套真题，记录起点分数。看不懂、做不完都正常。',
+    cp1: '检查点 1：检验基础阶段的成果，决定是否按时进入阶段 2。',
+    cp2: '检查点 2：第一次完整模考。达标线是听力、阅读约 5 分。',
+    cp3: '检查点 3：完整模考。达标线是听力、阅读 6–6.5 分。',
+    preexam: '明天考试。今天只做轻量复习，早点休息。',
+  };
+  const ST_LABEL = { done: '已打卡', partial: '部分完成', missed: '缺卡', rest: '休息日', leave: '请假', exam: '考试日', future: '还没到', todo: '今天待完成', none: '不在计划内' };
+  const CPS = [
+    { n: 1, what: '词汇量测试，新概念 2 抽查，语法自测', target: '约 3500 词，新概念 2 学完' },
+    { n: 2, what: '第一次完整模考（剑 12 Test 3）', target: '听力、阅读约 5 分' },
+    { n: 3, what: '完整模考（剑 12 Test 4）', target: '听力、阅读 6–6.5 分' },
+  ];
+  const RES = [
+    { g: '词汇', items: [['墨墨背单词', 'App', '按遗忘曲线安排复习，全程使用'], ['欧路词典', 'App', '查词和生词本'], ['《雅思词汇词根+联想记忆法（乱序版）》', '书', '阶段 2 起配合 App 用']] },
+    { g: '语法', items: [['《剑桥初级英语语法》（红皮）', '书', '阶段 1，每天 2 个单元'], ['《剑桥中级英语语法》（蓝皮）', '书', '阶段 2，每天 1 个单元'], ['旋元佑《文法俱乐部》', '书', '可选，看不懂长难句时读']] },
+    { g: '发音和听力', items: [['《赖世雄美语音标》', '书', '开头两周学音标'], ['BBC Learning English', '网站 / App', '发音视频和 6 Minute English'], ['每日英语听力', 'App', '精听、听写、跟读'], ['王陆《雅思王听力真题语料库》', '书', '阶段 2–3 听写，重点是第 3、4、5、11 章']] },
+    { g: '精读', items: [['《新概念英语 2》', '书', '阶段 1 精读、跟读、背诵'], ['《新概念英语 3》', '书', '阶段 2 精读']] },
+    { g: '雅思真题', items: [['《剑桥雅思官方真题集》10–20', '书', '剑 10–12 用于摸底、阶段 2 精读和检查点；剑 13–16 用于阶段 3；剑 17–20 留给阶段 4 模考'], ['小站雅思', 'App', '真题在线练习和解析'], ['雅思哥', 'App', '当季口语题库、近期考题']] },
+    { g: '阅读、写作、口语', items: [['刘洪波《雅思阅读真经总纲》', '书', '题型解法和同义替换'], ['顾家北《手把手教你雅思写作》', '书', '句子翻译 → 段落 → 整篇'], ['IELTS Simon', '网站', '前考官的范文，语言简单好模仿'], ['慎小嶷《十天突破雅思口语》', '书', '话题思路和常用表达']] },
+  ];
+
+  let storageOk = true;
+  try { localStorage.setItem(STORE_KEY + '-probe', '1'); localStorage.removeItem(STORE_KEY + '-probe'); } catch (e) { storageOk = false; }
+  let state = load();
+  let today = SIM || localToday();
+  let route = parseHash();
+  let calMonth = route.date ? route.date.slice(0, 7) : null;
+  let pendingImport = null;
+  let resetArmed = false, resetTimer = 0, toastTimer = 0;
+  let cfgError = '', scoreError = '';
+
+  /* ---------- 存取 ---------- */
+  function load() { try { return normalize(JSON.parse(localStorage.getItem(STORE_KEY) || 'null')); } catch (e) { return normalize(null); } }
+  function save() {
+    if (SIM) return;   // 预览模式不保存
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+
+  /* ---------- 小工具 ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function md(d) { return (+d.slice(5, 7)) + '月' + (+d.slice(8)) + '日'; }
+  function cn(d) { return d.slice(0, 4) + '年' + md(d); }
+  function range(a, b) { return cn(a) + ' – ' + (a.slice(0, 4) === b.slice(0, 4) ? md(b) : cn(b)); }
+  function hrs(m) { const h = m / 60; return Number.isInteger(h) ? String(h) : h.toFixed(1); }
+  function stamp(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function meter(v, max) {
+    const p = max > 0 ? Math.max(0, Math.min(100, v / max * 100)) : 0;
+    return '<div class="meter" aria-hidden="true"><i style="width:' + p.toFixed(1) + '%"></i></div>';
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+  function clampDate(d) { const c = state.cfg; return d < c.start ? c.start : d > c.exam ? c.exam : d; }
+  function parseHash() {
+    const p = location.hash.replace(/^#/, '').split('/');
+    return { view: VIEWS[p[0]] ? p[0] : 'today', date: isDate(p[1]) ? p[1] : null };
+  }
+  function forgotten() {   // 最近两周里任务全勾了、但忘了点打卡的日子
+    for (let i = 1, d = addD(today, -1); i <= 14 && d >= state.cfg.start; i++, d = addD(d, -1)) {
+      const L = dayLite(d, state);
+      if (L.count && L.doneCount === L.count && !L.checked && !L.leave) return d;
+    }
+    return null;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render() {
+    const active = document.activeElement && document.activeElement.id;
+    const th = state.cfg.theme;
+    if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
+    else document.documentElement.removeAttribute('data-theme');
+    const tc = document.querySelector('meta[name="theme-color"]');   // 手机浏览器顶栏颜色跟着主题走
+    if (tc) tc.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#ffffff');
+    document.querySelectorAll('.tabs a').forEach(a => {
+      const on = a.dataset.view === route.view;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    let h = '';
+    if (SIM) h += '<div class="banner sim">预览模式：假设今天是 ' + cn(SIM) + '，这里的操作不会保存。<a class="link" href="' + esc(location.pathname) + '">退出预览</a></div>';
+    else if (!storageOk) h += '<div class="banner sim">⚠ 这个浏览器现在无法保存数据，关闭页面后打卡记录会丢失。请关闭无痕模式，或换一个浏览器打开。</div>';
+    h += VIEWS[route.view]();
+    view.innerHTML = h;
+    if (active) { const el = document.getElementById(active); if (el) el.focus({ preventScroll: true }); }
+  }
+
+  function hero(date, st) {
+    const cfg = state.cfg, ph = phaseOf(date, cfg), L = dayLite(date, state), left = diffD(cfg.exam, date);
+    return '<header class="hero"><div><h1>' + md(date) + '<span>' + WEEK[dow(date)] + '</span></h1>' +
+      '<p class="sub">' + (PHASES[ph] ? '阶段 ' + ph + ' · ' + PHASES[ph].name + ' · 第 ' + weekNo(date, cfg) + ' 周 · ' : '') + TYPE_LABEL[L.type] + '</p></div>' +
+      '<dl class="h-stats"><div><dt>连续打卡</dt><dd>' + st.streak + '<small> 天</small></dd></div>' +
+      '<div><dt>距离考试</dt><dd>' + (left >= 0 ? left + '<small> 天</small>' : '—') + '</dd></div></dl></header>';
+  }
+
+  function dayPanel(date, withHead) {
+    const cfg = state.cfg;
+    const day = resolveDay(date, state, today, buildProgress(state));
+    const future = date > today;
+    let h = '';
+    if (withHead) {
+      const ph = day.phase;
+      h += '<div class="dp-head"><h2>' + md(date) + ' ' + WEEK[dow(date)] + '</h2><p class="sub">' +
+        (ph >= 1 && ph <= 4 ? '阶段 ' + ph + ' · ' + PHASES[ph].name + ' · ' : '') + TYPE_LABEL[day.type] + '</p></div>';
+    }
+    if (day.type === 'before') return h + '<p class="empty">计划从 ' + cn(cfg.start) + ' 开始，这一天没有任务。</p>';
+    if (day.type === 'after') return h + '<p class="empty">这一天在考试日之后，没有任务。</p>';
+    if (day.type === 'exam') return h + '<div class="banner">考试日。带好证件，提前到考场，祝顺利。</div>';
+    if (!day.tasks.length) return h + '<p class="empty">周六休息，不安排学习。</p>';
+    if (BANNERS[day.type]) h += '<div class="banner">' + BANNERS[day.type] + '</div>';
+    if (day.leave) h += '<div class="banner">这一天已请假，不计入打卡，带课次的内容自动顺延。</div>';
+    else if (future) h += '<p class="hint">这一天还没到，任务仅供预览；带课次的任务按当前进度推算。</p>';
+    const lock = future || day.leave;
+    h += '<div class="card prog"><div class="prog-t"><b>' + day.doneCount + ' / ' + day.tasks.length + '</b> 项 · ' + day.doneMin + ' / ' + day.totalMin + ' 分钟</div>' + meter(day.doneMin, day.totalMin) + '</div>';
+    h += '<ul class="tasks card">' + day.tasks.map(t => {
+      const on = !!day.done[t.id], id = 't-' + date + '-' + esc(t.id);
+      return '<li><label class="task' + (on ? ' on' : '') + (lock ? ' lock' : '') + '" for="' + id + '">' +
+        '<input type="checkbox" id="' + id + '" data-chg="task" data-date="' + date + '" data-id="' + esc(t.id) + '"' + (on ? ' checked' : '') + (lock ? ' disabled' : '') + '>' +
+        '<span class="box" aria-hidden="true"></span><span class="tb"><span class="tm"><span class="chip">' + esc(CAT[t.cat] || '任务') + '</span><span>' + t.min + ' 分钟</span></span>' +
+        '<span class="tt">' + esc(t.title) + '</span>' + (t.detail ? '<span class="td">' + esc(t.detail) + '</span>' : '') + '</span></label></li>';
+    }).join('') + '</ul>';
+    if (!lock) {
+      if (day.checked) {
+        h += '<div class="checked card"><div class="ck-badge" aria-hidden="true">✓</div><div><b>' + (day.late ? '已补卡' : '已打卡') + '</b><div class="sub">' + esc(stamp(day.at)) + '</div></div>' +
+          '<button class="link" data-act="uncheck" data-date="' + date + '">撤销</button></div>';
+      } else {
+        const left = day.tasks.length - day.doneCount;
+        h += '<button class="btn primary big" id="ck-' + date + '" data-act="checkin" data-date="' + date + '"' + (left ? ' disabled' : '') + '>' +
+          (left ? '还差 ' + left + ' 项，全部完成后打卡' : (date < today ? '补卡' : '打卡')) + '</button>';
+      }
+    }
+    if (!future) {
+      h += '<label class="note"><span>当日小结（可选）</span><textarea id="n-' + date + '" data-inp="note" data-date="' + date + '" rows="2" placeholder="今天学得怎么样？哪里卡住了？">' + esc(day.note) + '</textarea></label>';
+    }
+    if (!day.checked) h += '<p class="foot"><button class="link" id="lv-' + date + '" data-act="leave" data-date="' + date + '">' + (day.leave ? '取消请假' : '这一天请假') + '</button></p>';
+    return h;
+  }
+
+  /* ---------- 今日 ---------- */
+  function viewToday() {
+    const cfg = state.cfg, L = dayLite(today, state), st = computeStats(state, today);
+    let h = '';
+    if (L.type === 'before') {
+      const n = diffD(cfg.start, today), doneN = PREP.filter(p => state.prep[p[0]]).length;
+      h += '<header class="hero"><div><h1>还有 ' + n + ' 天开始</h1><p class="sub">计划从 ' + cn(cfg.start) + ' ' + WEEK[dow(cfg.start)] + '开始，考试日是 ' + cn(cfg.exam) + '。想提前开始，可以在「设置」里把开始日期改早。</p></div></header>';
+      h += '<h2 class="sec">开始前的准备<span class="cnt">' + doneN + ' / ' + PREP.length + '</span></h2><ul class="tasks card">' + PREP.map(p => {
+        const on = !!state.prep[p[0]], id = 'p-' + p[0];
+        return '<li><label class="task' + (on ? ' on' : '') + '" for="' + id + '"><input type="checkbox" id="' + id + '" data-chg="prep" data-id="' + p[0] + '"' + (on ? ' checked' : '') + '>' +
+          '<span class="box" aria-hidden="true"></span><span class="tb"><span class="tt">' + p[1] + '</span></span></label></li>';
+      }).join('') + '</ul>';
+      let trial = firstStudyDay(cfg);
+      while (trial < cfg.exam && dayType(trial, cfg) !== 'study') trial = addD(trial, 1);
+      h += '<p class="foot"><a class="link" href="#calendar/' + firstStudyDay(cfg) + '">看第一天的任务</a>' +
+        (SIM ? '' : ' · <a class="link" href="?today=' + trial + '#today">试用打卡流程</a>（预览模式，操作不保存）') + '</p>';
+      return h;
+    }
+    if (L.type === 'after') {
+      return '<header class="hero"><div><h1>计划已结束</h1><p class="sub">考试日是 ' + cn(cfg.exam) + '。累计打卡 ' + st.checked + ' 天，学习 ' + hrs(st.minutes) + ' 小时。要准备下一次考试，在「设置」里把考试日期改到新的日期。</p></div></header>';
+    }
+    if (L.type === 'exam') {
+      return '<header class="hero"><div><h1>今天考试</h1><p class="sub">带好报名用的证件，提前到考场。累计打卡 ' + st.checked + ' 天，学习 ' + hrs(st.minutes) + ' 小时，照平时的节奏发挥就行。</p></div></header>';
+    }
+    h += hero(today, st);
+    const miss = forgotten();
+    if (miss) h += '<div class="banner">' + md(miss) + ' 的任务已经全部勾完，但还没打卡。<a class="link" href="#calendar/' + miss + '">去补卡</a></div>';
+    if (!L.count) {
+      let next = addD(today, 1);
+      while (next <= cfg.exam && !dayLite(next, state).count) next = addD(next, 1);
+      h += '<div class="card rest"><h2>今天休息</h2><p>周六不安排学习，彻底放松一天。</p>' +
+        (next <= cfg.exam ? '<a class="link" href="#calendar/' + next + '">看看 ' + md(next) + ' 的任务</a>' : '') + '</div>';
+    } else {
+      h += dayPanel(today, false);
+    }
+    const nRec = Object.keys(state.days).length;
+    if (!SIM && nRec >= 7) {
+      const ago = state.lastBackup ? Math.floor((Date.now() - new Date(state.lastBackup).getTime()) / DAY_MS) : null;
+      if (ago === null || ago >= 14) h += '<p class="foot">' + (ago === null ? '还没有备份过打卡记录。' : '已经 ' + ago + ' 天没有备份。') + '<a class="link" href="#settings">去设置里导出备份</a></p>';
+    }
+    return h;
+  }
+
+  /* ---------- 日历 ---------- */
+  function viewCalendar() {
+    const sel = route.date || clampDate(today);
+    if (!calMonth) calMonth = sel.slice(0, 7);
+    const first = calMonth + '-01';
+    const y = +calMonth.slice(0, 4), m = +calMonth.slice(5, 7);
+    let h = '<div class="cal-wrap"><section><div class="cal-head"><h1>' + y + '年' + m + '月</h1>' +
+      '<button class="btn" data-act="month" data-dir="-1" aria-label="上个月">‹</button>' +
+      '<button class="btn" data-act="calToday">今天</button>' +
+      '<button class="btn" data-act="month" data-dir="1" aria-label="下个月">›</button></div><div class="cal">';
+    h += ['日', '一', '二', '三', '四', '五', '六'].map(x => '<div class="hd">' + x + '</div>').join('');
+    let d = addD(first, -dow(first));
+    do {
+      for (let i = 0; i < 7; i++, d = addD(d, 1)) {
+        const L = dayLite(d, state), st = statusOf(L, today);
+        let mk;
+        switch (st) {
+          case 'done': mk = '<span class="mk mk-done">✓</span>'; break;
+          case 'partial': mk = '<span class="mk mk-part" style="--p:' + Math.round(L.doneCount / L.count * 100) + '"></span>'; break;
+          case 'missed': mk = '<span class="mk mk-miss">✕</span>'; break;
+          case 'rest': mk = '<span class="mk mk-txt">休</span>'; break;
+          case 'leave': mk = '<span class="mk mk-txt">假</span>'; break;
+          case 'exam': mk = '<span class="mk mk-flag">考</span>'; break;
+          default: mk = /^(cp\d|diag)$/.test(L.type) ? '<span class="mk mk-flag">检</span>' : '<span class="mk"></span>';
+        }
+        h += '<button class="cell' + (d.slice(0, 7) !== calMonth ? ' out' : '') + (d === today ? ' today' : '') + (d === sel ? ' sel' : '') + '" id="c-' + d + '" data-act="pick" data-date="' + d + '"' +
+          ' title="' + md(d) + ' ' + WEEK[dow(d)] + ' · ' + ST_LABEL[st] + '" aria-label="' + md(d) + ' ' + WEEK[dow(d)] + '，' + ST_LABEL[st] + (d === today ? '，今天' : '') + '"' + (d === sel ? ' aria-pressed="true"' : '') + '><span class="n">' + (+d.slice(8)) + '</span>' + mk + '</button>';
+      }
+    } while (d.slice(0, 7) === calMonth);
+    h += '</div><div class="legend"><span><span class="mk mk-done">✓</span>已打卡</span><span><span class="mk mk-part" style="--p:50"></span>部分完成</span>' +
+      '<span><span class="mk mk-miss">✕</span>缺卡</span><span><span class="mk mk-txt">休</span>休息</span><span><span class="mk mk-txt">假</span>请假</span>' +
+      '<span><span class="mk mk-flag">检</span>摸底 / 检查点</span><span><span class="mk mk-flag">考</span>考试</span></div></section>';
+    h += '<section id="day-panel">' + dayPanel(sel, true) + '</section></div>';
+    return h;
+  }
+
+  /* ---------- 统计 ---------- */
+  function viewStats() {
+    const cfg = state.cfg, s = computeStats(state, today);
+    const left = diffD(cfg.exam, today);
+    const rate = s.required ? Math.round(s.checked / s.required * 100) : null;
+    let h = '<h1 class="page">统计</h1><section class="tiles" aria-label="概览">' +
+      '<div class="tile hero-tile"><div class="t-l">连续打卡</div><div class="t-v big">' + s.streak + '<small> 天</small></div><div class="t-s">最长连续 ' + s.best + ' 天</div></div>' +
+      '<div class="tile"><div class="t-l">累计打卡</div><div class="t-v">' + s.checked + '<small> 天</small></div><div class="t-s">应打卡 ' + s.required + ' 天' + (s.leave ? ' · 请假 ' + s.leave + ' 天' : '') + '</div></div>' +
+      '<div class="tile"><div class="t-l">累计学习</div><div class="t-v">' + hrs(s.minutes) + '<small> 小时</small></div><div class="t-s">计划每周 24 小时</div></div>' +
+      '<div class="tile"><div class="t-l">完成率</div><div class="t-v">' + (rate === null ? '—' : rate + '<small>%</small>') + '</div><div class="t-s">已打卡 ÷ 应打卡</div></div>' +
+      '<div class="tile"><div class="t-l">距离考试</div><div class="t-v">' + (left >= 0 ? left + '<small> 天</small>' : '—') + '</div><div class="t-s">' + cn(cfg.exam) + '</div></div></section>';
+
+    if (s.weeks.length) {
+      h += '<h2 class="sec">每周学习时长<span class="cnt">已完成 / 计划</span></h2><div class="card rows">' + s.weeks.map(w =>
+        '<div class="row"><div class="r-l">' + (w.current ? '本周' : md(w.start) + ' – ' + md(addD(w.start, 6))) + '</div>' + meter(w.doneMin, w.totalMin) +
+        '<div class="r-v">' + hrs(w.doneMin) + ' / ' + hrs(w.totalMin) + ' 小时</div></div>').join('') + '</div>';
+    }
+    if (s.tracks.length) {
+      h += '<h2 class="sec">本阶段内容进度</h2><div class="card rows">' + s.tracks.map(t =>
+        '<div class="row"><div class="r-l">' + t.name + '<small>' + (t.behind ? '比计划慢 ' + t.behind + ' 次' : '跟上计划') + '</small></div>' + meter(t.value, t.total) +
+        '<div class="r-v">' + t.value + ' / ' + t.total + ' ' + t.unit + '</div></div>').join('') + '</div>';
+    }
+    h += '<h2 class="sec">阶段打卡进度</h2><div class="card rows">' + s.phases.map(p =>
+      '<div class="row"><div class="r-l">阶段 ' + p.n + ' · ' + PHASES[p.n].name + '<small>' + md(p.start) + ' – ' + md(p.end) + '</small></div>' + meter(p.done, p.req) +
+      '<div class="r-v">' + p.done + ' / ' + p.req + ' 天</div></div>').join('') + '</div>';
+
+    h += '<h2 class="sec">模考成绩</h2><form class="card form" id="score-form" novalidate>' +
+      '<label>日期<input type="date" id="sc-date" value="' + (today < cfg.start ? today : clampDate(today)) + '"></label>' +
+      '<label>名称<input type="text" id="sc-label" maxlength="40" placeholder="例如 剑 17 Test 1"></label>' +
+      '<label>听力答对题数（0–40）<input type="number" id="sc-l" min="0" max="40" step="1" inputmode="numeric"></label>' +
+      '<label>阅读答对题数（0–40）<input type="number" id="sc-r" min="0" max="40" step="1" inputmode="numeric"></label>' +
+      '<label>写作估分（0–9）<input type="number" id="sc-w" min="0" max="9" step="0.5" inputmode="decimal"></label>' +
+      '<label>口语估分（0–9）<input type="number" id="sc-s" min="0" max="9" step="0.5" inputmode="decimal"></label>' +
+      '<div class="act"><button class="btn primary" type="submit">添加成绩</button><span class="sub">听力、阅读按答对题数自动换算（学术类，近似值）；四科都填才算总分。</span></div>' +
+      (scoreError ? '<p class="err full" role="alert">⚠ ' + esc(scoreError) + '</p>' : '') + '</form>';
+    if (state.scores.length) {
+      const band = (b, raw) => b === null ? '—' : b.toFixed(1) + (raw === null ? '' : '（' + raw + '）');
+      h += '<div class="card tbl-wrap"><table class="tbl"><thead><tr><th>日期</th><th>名称</th><th class="num">听力</th><th class="num">阅读</th><th class="num">写作</th><th class="num">口语</th><th class="num">总分</th><th></th></tr></thead><tbody>' +
+        state.scores.slice().sort((a, b) => a.date < b.date ? 1 : -1).map(r => {
+          const o = overallBand(r.l, r.r, r.w, r.s);
+          return '<tr><td>' + r.date + '</td><td>' + esc(r.label || '—') + '</td><td class="num">' + band(r.l, r.lRaw) + '</td><td class="num">' + band(r.r, r.rRaw) + '</td><td class="num">' + band(r.w, null) + '</td><td class="num">' + band(r.s, null) +
+            '</td><td class="num"><b>' + (o === null ? '—' : o.toFixed(1)) + '</b></td><td><button class="link" data-act="delScore" data-id="' + esc(r.id) + '" aria-label="删除 ' + r.date + ' 的成绩">删除</button></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    } else {
+      h += '<p class="hint">还没有成绩。第一天摸底和每次模考后在这里记一笔，就能看到分数的变化。</p>';
+    }
+    return h;
+  }
+
+  /* ---------- 计划 ---------- */
+  function viewPlan() {
+    const cfg = state.cfg, cur = phaseOf(today, cfg);
+    let h = '<h1 class="page">学习计划</h1><p class="sub" style="margin:-8px 0 16px">每天 4 小时，周日到周五学习，周六休息。缺卡或请假时，带课次的内容会自动顺延。</p>';
+    for (let n = 1; n <= 4; n++) {
+      const p = PHASES[n];
+      h += '<section class="card phase"><h3>阶段 ' + n + ' · ' + p.name + (n === cur ? '<span class="chip cur">当前阶段</span>' : '') + '</h3>' +
+        '<p class="sub">' + range(phaseStart(cfg, n), phaseEnd(cfg, n)) + '</p><dl><dt>目标</dt><dd>' + p.goal + '</dd><dt>每日安排</dt><dd>' + p.split + '</dd></dl></section>';
+    }
+    h += '<h2 class="sec">每周节奏</h2><div class="card" style="padding:12px 16px"><ul class="plain"><li><b>阶段 1–3：</b>周日到周四学新内容，周五复习和小测，周六休息。</li><li><b>阶段 4：</b>周日、周三做整套模考，周一、周四复盘，周二练写作和口语，周五周复习，周六休息。</li></ul></div>';
+    h += '<h2 class="sec">检查点</h2><div class="card tbl-wrap"><table class="tbl wrap"><thead><tr><th>日期</th><th>检查内容</th><th>达标线</th><th>状态</th></tr></thead><tbody>' +
+      CPS.map(c => {
+        const d = checkpointDate(cfg, c.n);
+        const stt = d ? ST_LABEL[statusOf(dayLite(d, state), today)] : '—';
+        return '<tr><td>' + (d ? '<a class="link" href="#calendar/' + d + '">' + cn(d) + '</a>' : '—') + '</td><td>' + c.what + '</td><td>' + c.target + '</td><td>' + stt + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="hint">检查点没达标，就在「设置」里把下一阶段的开始日期往后推 2–4 周，先把当前阶段补完。</p>';
+    h += '<h2 class="sec">资料清单</h2>' + RES.map(g =>
+      '<details class="card"><summary>' + g.g + '</summary><div class="tbl-wrap"><table class="tbl wrap"><tbody>' +
+      g.items.map(i => '<tr><td>' + i[0] + '</td><td>' + i[1] + '</td><td>' + i[2] + '</td></tr>').join('') + '</tbody></table></div></details>').join('');
+    return h;
+  }
+
+  /* ---------- 设置 ---------- */
+  function viewSettings() {
+    const c = state.cfg, nRec = Object.keys(state.days).length;
+    let h = '<h1 class="page">设置</h1><h2 class="sec" style="margin-top:0">计划日期</h2><form class="card form" id="cfg-form" novalidate>' +
+      '<label>开始日期<input type="date" id="cfg-start" value="' + c.start + '"></label>' +
+      '<label>阶段 2 开始<input type="date" id="cfg-p2" value="' + c.p2 + '"></label>' +
+      '<label>阶段 3 开始<input type="date" id="cfg-p3" value="' + c.p3 + '"></label>' +
+      '<label>阶段 4 开始<input type="date" id="cfg-p4" value="' + c.p4 + '"></label>' +
+      '<label>考试日期<input type="date" id="cfg-exam" value="' + c.exam + '"></label>' +
+      '<div class="act"><button class="btn primary" type="submit">保存日期</button><span class="sub">考试日期是暂定的，报名后改成实际日期。已经开始勾选的日子，任务清单不会变。</span></div>' +
+      (cfgError ? '<p class="err full" role="alert">⚠ ' + esc(cfgError) + '</p>' : '') + '</form>';
+    h += '<h2 class="sec">外观</h2><div class="card form"><label>主题<select id="cfg-theme" data-chg="theme">' +
+      [['auto', '跟随系统'], ['light', '浅色'], ['dark', '深色']].map(o => '<option value="' + o[0] + '"' + (c.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>';
+    h += '<h2 class="sec">备份</h2><div class="card form"><p class="sub full">打卡记录只保存在这台设备的这个浏览器里，清除浏览器数据或换设备都会丢失。建议每两周导出一次备份文件。' +
+      (state.lastBackup ? '上次备份：' + esc(stamp(state.lastBackup)) + '。' : '还没有备份过。') + '当前共有 ' + nRec + ' 天记录。</p>' +
+      '<div class="act"><button class="btn" type="button" id="exp-btn" data-act="export">导出备份</button><button class="btn" type="button" id="imp-btn" data-act="importPick">导入备份</button>' +
+      '<input type="file" id="imp" accept=".json,application/json" data-chg="import" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></div>';
+    if (pendingImport) {
+      h += '<div class="banner full" style="margin:0">备份文件里有 ' + Object.keys(pendingImport.days).length + ' 天记录，导入后会替换当前的 ' + nRec + ' 天记录。' +
+        '<div class="act" style="margin-top:8px"><button class="btn primary" data-act="importOk">确认导入</button><button class="btn" data-act="importCancel">取消</button></div></div>';
+    }
+    h += '</div>';
+    h += '<h2 class="sec">清空数据</h2><div class="card form"><p class="sub full">删除全部打卡记录、成绩和设置，恢复到初始状态，不能撤销。</p>' +
+      '<div class="act"><button class="btn danger" id="reset-btn" data-act="reset">' + (resetArmed ? '再点一次确认清空' : '清空全部数据') + '</button></div></div>';
+    return h;
+  }
+
+  /* ---------- 操作 ---------- */
+  function toggleTask(date, id, on) {
+    const was = !!(state.days[date] && state.days[date].at);
+    if (!setTask(state, date, id, on, today)) { render(); return; }   // 没改成：重画一遍，把勾选框恢复原样
+    save(); render();
+    if (was) toast('少了一项，已取消这一天的打卡');
+    if (on) {
+      const L = dayLite(date, state);
+      if (L.doneCount === L.count && !L.checked) { const b = document.getElementById('ck-' + date); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
+  }
+  function checkin(date) {
+    if (!checkIn(state, date, today, new Date().toISOString())) return;
+    save(); render();
+    toast(date < today ? '补卡成功' : '打卡成功，已连续 ' + computeStats(state, today).streak + ' 天');
+  }
+  function addScore() {
+    const val = id => document.getElementById(id).value.trim();
+    const numOrNull = (id, max, step) => {
+      const v = val(id);
+      if (v === '') return null;
+      const n = Number(v);
+      if (isNaN(n) || n < 0 || n > max || Math.round(n / step) * step !== n) return NaN;
+      return n;
+    };
+    const date = val('sc-date'), lRaw = numOrNull('sc-l', 40, 1), rRaw = numOrNull('sc-r', 40, 1), w = numOrNull('sc-w', 9, 0.5), s = numOrNull('sc-s', 9, 0.5);
+    if (!isDate(date)) scoreError = '请选择日期';
+    else if ([lRaw, rRaw, w, s].some(x => x !== null && isNaN(x))) scoreError = '答对题数填 0–40 的整数，写作和口语填 0–9、以 0.5 为单位';
+    else if ([lRaw, rRaw, w, s].every(x => x === null)) scoreError = '至少填一科成绩';
+    else {
+      scoreError = '';
+      state.scores.push({ id: Date.now().toString(36), date, label: val('sc-label').slice(0, 40), lRaw, rRaw, l: lRaw === null ? null : rawToBand(lRaw, L_TABLE), r: rRaw === null ? null : rawToBand(rRaw, R_TABLE), w, s });
+      save(); toast('成绩已添加');
+    }
+    render();
+  }
+  function saveCfg() {
+    const c = {};
+    for (const k of ['start', 'p2', 'p3', 'p4', 'exam']) c[k] = document.getElementById('cfg-' + k).value;
+    cfgError = validateCfg(c);
+    if (!cfgError) { Object.assign(state.cfg, c); calMonth = null; save(); toast('日期已保存'); }
+    render();
+  }
+  function exportData() {
+    const name = '雅思打卡备份-' + localToday() + '.json';
+    const at = new Date().toISOString();
+    const json = JSON.stringify(Object.assign({}, state, { lastBackup: at }), null, 1);
+    const done = msg => { state.lastBackup = at; save(); render(); toast(msg); };
+    if (IOS && navigator.canShare) {   // iPhone / iPad 上直接下载不可靠，改用系统的分享面板（可选「存储到文件」）
+      let file = null;
+      try { file = new File([json], name, { type: 'application/json' }); } catch (e) {}
+      if (file && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).then(() => done('备份已导出'), () => {});   // 取消分享不算备份过
+        return;
+      }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    done('备份文件已导出到下载文件夹');
+  }
+  function readImport(file) {
+    if (!file) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const raw = JSON.parse(String(fr.result));
+        if (!raw || typeof raw !== 'object' || typeof raw.days !== 'object' || !raw.cfg) throw new Error('bad');
+        pendingImport = normalize(raw);
+      } catch (e) { pendingImport = null; toast('这个文件不是雅思打卡的备份'); }
+      render();
+    };
+    fr.readAsText(file);
+  }
+
+  /* ---------- 事件 ---------- */
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act, date = el.dataset.date;
+    if (act === 'checkin') checkin(date);
+    else if (act === 'uncheck') { if (undoCheckIn(state, date)) { save(); render(); toast('已撤销打卡'); } }
+    else if (act === 'leave') {
+      const on = !(state.days[date] && state.days[date].leave);
+      if (setLeave(state, date, on)) { save(); render(); toast(on ? '已请假，带课次的内容顺延' : '已取消请假'); }
+    }
+    else if (act === 'importPick') document.getElementById('imp').click();
+    else if (act === 'pick') { if (location.hash !== '#calendar/' + date) location.hash = '#calendar/' + date; }
+    else if (act === 'month') {
+      const y = +calMonth.slice(0, 4), m = +calMonth.slice(5, 7) + (+el.dataset.dir);
+      const dt = new Date(Date.UTC(y, m - 1, 1));
+      calMonth = fmtD(dt).slice(0, 7);
+      render();
+    }
+    else if (act === 'calToday') { calMonth = today.slice(0, 7); if (location.hash !== '#calendar/' + today) location.hash = '#calendar/' + today; else render(); }
+    else if (act === 'delScore') { state.scores = state.scores.filter(r => r.id !== el.dataset.id); save(); render(); toast('已删除'); }
+    else if (act === 'export') exportData();
+    else if (act === 'importOk') { if (pendingImport) { state = pendingImport; pendingImport = null; calMonth = null; save(); render(); toast('备份已导入'); } }
+    else if (act === 'importCancel') { pendingImport = null; render(); }
+    else if (act === 'reset') {
+      clearTimeout(resetTimer);
+      if (!resetArmed) { resetArmed = true; resetTimer = setTimeout(() => { resetArmed = false; if (route.view === 'settings') render(); }, 5000); render(); }
+      else { resetArmed = false; state = normalize(null); calMonth = null; save(); render(); toast('已清空全部数据'); }
+    }
+  });
+  document.addEventListener('change', e => {
+    const t = e.target, k = t.dataset && t.dataset.chg;
+    if (k === 'task') toggleTask(t.dataset.date, t.dataset.id, t.checked);
+    else if (k === 'prep') { if (t.checked) state.prep[t.dataset.id] = true; else delete state.prep[t.dataset.id]; save(); render(); }
+    else if (k === 'theme') { state.cfg.theme = t.value; save(); render(); }
+    else if (k === 'import') readImport(t.files && t.files[0]);
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (!t.dataset || t.dataset.inp !== 'note') return;
+    const date = t.dataset.date;
+    if (date > today) return;
+    setNote(state, date, t.value);
+    save();
+  });
+  document.addEventListener('submit', e => {
+    e.preventDefault();
+    if (e.target.id === 'score-form') addScore();
+    else if (e.target.id === 'cfg-form') saveCfg();
+  });
+  window.addEventListener('hashchange', () => {
+    const prev = route;
+    route = parseHash();
+    if (route.view === 'calendar' && route.date) calMonth = route.date.slice(0, 7);
+    if (route.view !== 'settings') { pendingImport = null; resetArmed = false; cfgError = ''; }
+    if (route.view !== 'stats') scoreError = '';
+    render();
+    if (prev.view !== route.view) window.scrollTo(0, 0);
+    else if (route.view === 'calendar' && window.matchMedia('(max-width: 859px)').matches) {
+      const p = document.getElementById('day-panel');
+      if (p) p.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  });
+  window.addEventListener('storage', e => {   // 另一个标签页改了数据：跟着更新，避免互相覆盖
+    if (SIM || e.key !== STORE_KEY) return;
+    state = load();
+    render();
+  });
+  function tick() { const t = SIM || localToday(); if (t !== today) { today = t; render(); } }
+  setInterval(tick, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', () => render());   // 系统切换深浅色时跟着重画
+  }
+  if (ONLINE_SITE) {   // 网站版：可以添加到主屏幕，断网也能打开
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'manifest.webmanifest';
+    document.head.appendChild(link);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (standalone && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // 请系统不要自动清掉本应用的数据
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
