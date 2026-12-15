@@ -116,7 +116,7 @@ main{max-width:960px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-rig
 .ck-badge{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
 .note{display:block;margin-top:16px}
 .note span{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:6px}
-textarea,input[type=text],input[type=date],input[type=number],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;width:100%}
+textarea,input[type=text],input[type=password],input[type=date],input[type=number],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;width:100%}
 textarea{resize:vertical;min-height:64px}
 .rest{padding:22px 18px;margin-top:14px}
 .rest h2{font-size:20px;margin-bottom:6px}
@@ -187,17 +187,87 @@ details.card summary{cursor:pointer;padding:12px 0;font-weight:600}
 details.card .tbl-wrap{margin:0 0 10px}
 .tbl.wrap td{white-space:normal}
 .tbl.wrap td:first-child{min-width:150px}
+/* 顶栏里的当前使用者、资料与计划的切换 */
+.who{margin-left:6px;font-size:12.5px;font-weight:600;color:var(--accent-ink);background:var(--accent-wash);border:1px solid var(--accent-track);border-radius:999px;padding:1px 10px;text-decoration:none;white-space:nowrap;max-width:7em;overflow:hidden;text-overflow:ellipsis}
+.who[hidden]{display:none}
+@media (min-width:641px) and (max-width:760px){.tabs a svg{display:none}}
+.sec,.bk{scroll-margin-top:72px}
+.seg{display:inline-flex;gap:3px;padding:3px;margin-bottom:14px;border:1px solid var(--line2);border-radius:12px;background:var(--surface)}
+.seg a{padding:6px 16px;border-radius:9px;color:var(--ink2);text-decoration:none;font-size:15px}
+.seg a.on{background:var(--accent-wash);color:var(--accent-ink);font-weight:600}
+
+/* 任务下面的资料按钮和墨墨进度 */
+.res{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:0 16px 12px 56px;margin-top:-6px}
+.rb{display:inline-flex;align-items:center;font-size:13px;line-height:1.35;color:var(--accent-ink);background:var(--accent-wash);border:1px solid var(--accent-track);border-radius:999px;padding:3px 10px;text-decoration:none}
+.rb.muted{color:var(--ink2);background:transparent;border-color:var(--line2)}
+.mm{font-size:13px;color:var(--ink2)}
+.res .link{font-size:13px}
+
+/* 学伴 */
+.mk-todo{border:1.5px solid var(--line2)}
+.mk-none{background:var(--line)}
+.buddies{display:grid;gap:12px}
+@media (min-width:760px){.buddies{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bd{padding:16px}
+.bd-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bd-h h3{font-size:18px}
+.bd-st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 8px;font-size:15px}
+.bd-nums{display:flex;gap:6px 20px;flex-wrap:wrap;margin:14px 0 12px}
+.bd-nums dt{font-size:12.5px;color:var(--ink2)}
+.bd-nums dd{font-size:22px;font-weight:600;line-height:1.2}
+.bd-nums small{font-size:13px;font-weight:400;color:var(--ink2)}
+.strip{display:flex;gap:3px;margin:4px 0 2px;flex-wrap:wrap}
+.strip .mk{width:18px;height:18px;font-size:10px}
+.bd .rows{padding:0;margin-top:12px}
+.bd-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bd-acts .inline-form{margin:0;width:100%}
+
+/* 资料 */
+.bk{padding:12px 16px}
+.bk + .bk{border-top:1px solid var(--line)}
+.bk-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bk-h b{font-size:15.5px}
+.items{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.item .ic{flex:none;min-width:30px;height:30px;padding:0 4px;border-radius:8px;background:var(--accent-wash);color:var(--accent-ink);display:grid;place-items:center;font-size:12px;font-weight:700}
+.item .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.item .nm b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .nm .sub{font-size:12.5px}
+.item .btn{padding:6px 12px;text-decoration:none}
+.item-set{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin-top:-6px}
+.item-set label{font-size:13.5px;color:var(--ink2);display:grid;gap:5px}
+.form label.chk,.item-set label.chk{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.bk-acts{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:14.5px}
+.inline-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.inline-form input{flex:1 1 180px;width:auto;min-width:0}
+
+/* 阅读页 */
+.vw-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.vw-h h1{font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.vw-nav select{width:auto;flex:1 1 200px;min-width:0}
+.frame{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.frame.pdf{height:calc(100vh - 230px);min-height:420px}
+.frame.video{aspect-ratio:16/9;height:auto}
+video.frame{max-height:72vh;background:#000}
+img.frame{height:auto}
+.player{padding:16px}
+.player audio{width:100%}
+.speed{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.speed .btn{padding:6px 12px}
+.speed .btn.on{border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><span class="logo" aria-hidden="true">✓</span>雅思打卡</div>
+    <div class="brand"><span class="logo" aria-hidden="true">✓</span>雅思打卡<a class="who" id="who" href="#buddy" hidden></a></div>
     <nav class="tabs" aria-label="主导航">
       <a href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>今日</span></a>
       <a href="#calendar" data-view="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>日历</span></a>
+      <a href="#library" data-view="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c2.7-1.3 5.6-1.1 8.5.8 2.9-1.9 5.8-2.1 8.5-.8v13c-2.7-1.3-5.6-1.1-8.5.8-2.9-1.9-5.8-2.1-8.5-.8z"/><path d="M12 6.3v13"/></svg><span>资料</span></a>
+      <a href="#buddy" data-view="buddy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.8 14.6c2.4-.2 4.2 1.4 4.7 4.4"/></svg><span>学伴</span></a>
       <a href="#stats" data-view="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg><span>统计</span></a>
-      <a href="#plan" data-view="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>计划</span></a>
       <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>设置</span></a>
     </nav>
   </div>
@@ -292,86 +362,91 @@ const P3_WRITE = P3_LISTEN;                          // 阶段 3 写作题目，
 const P4_MOCK = bookTests(17, 20);                   // 阶段 4 模考，16 套
 
 /* ================= 每日任务模板 ================= */
-function T(id, cat, min, title, detail) { return { id, cat, min, title, detail: detail || '' }; }
+function T(id, cat, min, title, detail, res) { return { id, cat, min, title, detail: detail || '', res: res || null }; }
 function M(id, cat, min, track, make) { return { id, cat, min, track, make }; }
+function R(k, o) { return Object.assign({ k }, o || null); }   // 任务要用的资料：k 是资料清单里的编号，n 是第几课 / 单元，vol 是剑雅第几册
+function camR(x) { return R('cam', { vol: x.b }); }
 function newIdx(i) { return i - Math.floor(i / 3); }   // 每 3 次里第 3 次是复盘，其余做新题
 
 const TPL = {
   diag() {
     const n = tn(DIAG_TEST);
     return [
-      T('dg-l', 'mock', 40, '摸底 · 听力：' + n, '按考试要求一口气做完，不暂停、不回放。'),
-      T('dg-r', 'mock', 60, '摸底 · 阅读：' + n, '严格计时 60 分钟。看不懂很正常，这只是记录起点。'),
-      T('dg-w', 'write', 40, '摸底 · 写作：试写一篇 Task 2', '题目用 ' + n + ' 的 Task 2，能写多少写多少，保存下来留作以后对比。'),
+      T('dg-l', 'mock', 40, '摸底 · 听力：' + n, '按考试要求一口气做完，不暂停、不回放。', [camR(DIAG_TEST)]),
+      T('dg-r', 'mock', 60, '摸底 · 阅读：' + n, '严格计时 60 分钟。看不懂很正常，这只是记录起点。', [camR(DIAG_TEST)]),
+      T('dg-w', 'write', 40, '摸底 · 写作：试写一篇 Task 2', '题目用 ' + n + ' 的 Task 2，能写多少写多少，保存下来留作以后对比。', [camR(DIAG_TEST)]),
       T('dg-s', 'speak', 20, '摸底 · 口语：录一段自我介绍', '用英语介绍自己、家乡和为什么考雅思，录音留档。'),
       T('dg-score', 'review', 40, '对答案，把分数记到「统计」页', '听力、阅读填答对题数，会自动换算成分数。'),
-      T('dg-setup', 'prep', 40, '设置背词 App，通读本周任务', '每日新词设为 30 个；翻一遍「计划」页，确认书和 App 都已备齐。'),
+      T('dg-setup', 'prep', 40, '设置背词 App，通读本周任务', '每日新词设为 30 个；翻一遍「资料」页里的学习计划和资料清单，确认书和 App 都已备齐。', [R('momo')]),
     ];
   },
   study1() {
     return [
-      T('vocab', 'vocab', 60, '背单词：30 个新词 + 当日复习', '用墨墨背单词，词书按 高中 → 四级 的顺序；先清完待复习，再学新词。'),
+      T('vocab', 'vocab', 60, '背单词：30 个新词 + 当日复习', '用墨墨背单词，词书按 高中 → 四级 的顺序；先清完待复习，再学新词。', [R('momo', { auto: 1 })]),
       M('grammar', 'grammar', 60, 'p1.grammar', i => i < 58
-        ? { title: '语法：《剑桥初级英语语法》第 ' + (2 * i + 1) + (2 * i + 2 <= 115 ? '–' + (2 * i + 2) : '') + ' 单元', detail: '左页看讲解，右页做练习，对完答案把错题标出来。单元编号以你手里的版本为准。' }
-        : { title: '语法二刷：重做标记过的错题', detail: '红皮书已学完。重做错题，再做书后的 Additional Exercises。' }),
+        ? { title: '语法：《剑桥初级英语语法》第 ' + (2 * i + 1) + (2 * i + 2 <= 115 ? '–' + (2 * i + 2) : '') + ' 单元', detail: '左页看讲解，右页做练习，对完答案把错题标出来。单元编号以你手里的版本为准。', res: [R('egu', { n: 2 * i + 1 })] }
+        : { title: '语法二刷：重做标记过的错题', detail: '红皮书已学完。重做错题，再做书后的 Additional Exercises。', res: [R('egu')] }),
       M('listen', 'listen', 60, 'p1.listen', i => i < 10
-        ? { title: '发音：音标学习（第 ' + (i + 1) + ' / 10 次）', detail: '《赖世雄美语音标》配 BBC Learning English 的发音视频，每个音跟读到准为止。' }
+        ? { title: '发音：音标学习（第 ' + (i + 1) + ' / 10 次）', detail: '《赖世雄美语音标》配 BBC Learning English 的发音视频，每个音跟读到准为止。', res: [R('phon', { n: i + 1 })] }
         : i < 106
-          ? { title: '跟读：《新概念英语 2》第 ' + (i - 9) + ' 课', detail: '用每日英语听力：先盲听 2 遍 → 逐句跟读 → 影子跟读，直到不看原文能听懂。' }
-          : { title: '跟读复习：自选一篇已学课文', detail: '挑一篇之前读得不顺的课文做影子跟读。' }),
+          ? { title: '跟读：《新概念英语 2》第 ' + (i - 9) + ' 课', detail: '用每日英语听力：先盲听 2 遍 → 逐句跟读 → 影子跟读，直到不看原文能听懂。', res: [R('nce2', { n: i - 9 })] }
+          : { title: '跟读复习：自选一篇已学课文', detail: '挑一篇之前读得不顺的课文做影子跟读。', res: [R('nce2')] }),
       M('read', 'read', 60, 'p1.read', i => i < 96
-        ? { title: '精读：《新概念英语 2》第 ' + (i + 1) + ' 课', detail: '逐句弄懂，查生词，标出语法点；读熟后尽量背下来。' }
-        : { title: '精读复习：默写一篇已学课文', detail: '新概念 2 已学完。挑一篇重点课文默写，对照原文改错。' }),
+        ? { title: '精读：《新概念英语 2》第 ' + (i + 1) + ' 课', detail: '逐句弄懂，查生词，标出语法点；读熟后尽量背下来。', res: [R('nce2', { n: i + 1 })] }
+        : { title: '精读复习：默写一篇已学课文', detail: '新概念 2 已学完。挑一篇重点课文默写，对照原文改错。', res: [R('nce2')] }),
     ];
   },
   review1() {
     return [
-      T('rv-vocab', 'review', 60, '复习本周单词', '把墨墨的待复习清零；反复记不住的词抄到错题本。'),
-      T('rv-grammar', 'review', 60, '语法错题重做', '重做本周做错的练习，仍然错的打星号，下周再做。'),
-      T('rv-listen', 'review', 60, '重听本周课文', '本周学的课文不看原文各听一遍，听不懂的句子回去跟读。'),
-      T('rv-test', 'review', 60, '周小测 + 整理错题本', '默写本周课文里的 20 个重点句，对照原文批改；把错误整理进错题本。'),
+      T('rv-vocab', 'review', 60, '复习本周单词', '把墨墨的待复习清零；反复记不住的词抄到错题本。', [R('momo')]),
+      T('rv-grammar', 'review', 60, '语法错题重做', '重做本周做错的练习，仍然错的打星号，下周再做。', [R('egu')]),
+      T('rv-listen', 'review', 60, '重听本周课文', '本周学的课文不看原文各听一遍，听不懂的句子回去跟读。', [R('nce2')]),
+      T('rv-test', 'review', 60, '周小测 + 整理错题本', '默写本周课文里的 20 个重点句，对照原文批改；把错误整理进错题本。', [R('nce2')]),
     ];
   },
   cp1() {
     return [
-      T('cp-vocab', 'review', 30, '检查点 · 词汇量测试', '用背词 App 自带的词汇量测试，目标约 3500 词。'),
-      T('cp-nce', 'review', 90, '检查点 · 新概念 2 抽查', '随机抽 10 课，看中文提示复述或默写，统计能顺利完成几课。'),
-      T('cp-grammar', 'review', 60, '检查点 · 语法自测', '做红皮书后的 Additional Exercises，统计正确率。'),
+      T('cp-vocab', 'review', 30, '检查点 · 词汇量测试', '用背词 App 自带的词汇量测试，目标约 3500 词。', [R('momo')]),
+      T('cp-nce', 'review', 90, '检查点 · 新概念 2 抽查', '随机抽 10 课，看中文提示复述或默写，统计能顺利完成几课。', [R('nce2')]),
+      T('cp-grammar', 'review', 60, '检查点 · 语法自测', '做红皮书后的 Additional Exercises，统计正确率。', [R('egu')]),
       T('cp-decide', 'prep', 60, '记录结果，决定是否延长阶段 1', '达标线：约 3500 词，新概念 2 学完。没达标就在「设置」里把阶段 2 的开始日期往后推 2–4 周。'),
     ];
   },
   study2() {
     return [
-      T('vocab', 'vocab', 30, '背单词：20 个新词 + 当日复习', '词书换成雅思核心词（绿宝书乱序版）。'),
-      T('listen', 'listen', 60, '听力：语料库听写 30 分钟 + BBC 精听 30 分钟', '王陆《语料库》按第 3 → 4 → 5 → 11 章的顺序接着上次往下听写，全部过完后从头二刷。BBC 6 Minute English 一期：盲听 → 逐句听写 → 对文本 → 跟读。'),
+      T('vocab', 'vocab', 30, '背单词：20 个新词 + 当日复习', '词书换成雅思核心词（绿宝书乱序版）。', [R('momo', { auto: 1 }), R('ielts-words')]),
+      T('listen', 'listen', 60, '听力：语料库听写 30 分钟 + BBC 精听 30 分钟', '王陆《语料库》按第 3 → 4 → 5 → 11 章的顺序接着上次往下听写，全部过完后从头二刷。BBC 6 Minute English 一期：盲听 → 逐句听写 → 对文本 → 跟读。', [R('wanglu'), R('bbc')]),
       M('read', 'read', 60, 'p2.read', i => {
-        if (i < 60) return { title: '精读：《新概念英语 3》第 ' + (i + 1) + ' 课', detail: '逐句分析长难句，整理生词和词组；读熟，能复述大意。' };
+        if (i < 60) return { title: '精读：《新概念英语 3》第 ' + (i + 1) + ' 课', detail: '逐句分析长难句，整理生词和词组；读熟，能复述大意。', res: [R('nce3', { n: i + 1 })] };
         const p = i - 60, k = Math.floor(p / 2);
         if (k < P2_READ.length * 3) {
           const name = tn(P2_READ[Math.floor(k / 3)]) + ' Passage ' + (k % 3 + 1);
+          const res = [camR(P2_READ[Math.floor(k / 3)])];
           return p % 2 === 0
-            ? { title: '阅读：' + name + '（不计时）', detail: '先自己做完全部题目再对答案，中途不查词典；记下花了多长时间。' }
-            : { title: '精读：' + name, detail: '把上次做的这篇逐句读懂，每道错题找到原文定位句，整理题目和原文的同义替换。' };
+            ? { title: '阅读：' + name + '（不计时）', detail: '先自己做完全部题目再对答案，中途不查词典；记下花了多长时间。', res }
+            : { title: '精读：' + name, detail: '把上次做的这篇逐句读懂，每道错题找到原文定位句，整理题目和原文的同义替换。', res };
         }
-        return { title: '阅读复习：重读错得最多的剑雅文章', detail: '剑 10–12 的精读篇目已做完。重读错得多的文章，复习同义替换本。' };
+        return { title: '阅读复习：重读错得最多的剑雅文章', detail: '剑 10–12 的精读篇目已做完。重读错得多的文章，复习同义替换本。', res: [R('cam')] };
       }),
       M('write', 'write', 60, 'p2.write', i => {
         const g = i < 145 ? ' + 中级语法第 ' + (i + 1) + ' 单元' : '';
+        const res = i < 145 ? [R('gu'), R('egu-blue', { n: i + 1 })] : [R('gu')];
         return i < 65
-          ? { title: '写作：句子翻译 10 句' + g, detail: '顾家北《手把手教你雅思写作》的句子翻译：先自己译，再对照答案逐句改错。语法用《剑桥中级英语语法》（蓝皮）。' }
-          : { title: '写作：写 1 个主体段' + g, detail: '按顾家北书里的话题写一个主体段（观点 → 解释 → 举例，约 100 词），对照范文修改。' };
+          ? { title: '写作：句子翻译 10 句' + g, detail: '顾家北《手把手教你雅思写作》的句子翻译：先自己译，再对照答案逐句改错。语法用《剑桥中级英语语法》（蓝皮）。', res }
+          : { title: '写作：写 1 个主体段' + g, detail: '按顾家北书里的话题写一个主体段（观点 → 解释 → 举例，约 100 词），对照范文修改。', res };
       }),
-      T('speak', 'speak', 30, '口语：Part 1 话题 1 个并录音', '从雅思哥当季题库选一个话题，每题答 2–3 句；录音回听，改掉卡顿和语法错误。'),
+      T('speak', 'speak', 30, '口语：Part 1 话题 1 个并录音', '从雅思哥当季题库选一个话题，每题答 2–3 句；录音回听，改掉卡顿和语法错误。', [R('yasige')]),
     ];
   },
   review2() {
     return [
-      T('rv-vocab', 'review', 60, '复习本周单词和语料库错词', '墨墨待复习清零；语料库里听写错的词再听写一遍。'),
-      T('rv-listen', 'review', 45, '重听本周的 BBC 和听写错句', '不看文本重听本周精听过的材料，仍听不出的句子做跟读。'),
+      T('rv-vocab', 'review', 60, '复习本周单词和语料库错词', '墨墨待复习清零；语料库里听写错的词再听写一遍。', [R('momo'), R('wanglu')]),
+      T('rv-listen', 'review', 45, '重听本周的 BBC 和听写错句', '不看文本重听本周精听过的材料，仍听不出的句子做跟读。', [R('bbc')]),
       T('rv-read', 'review', 45, '重读本周精读文章', '快速重读本周的文章，复习同义替换本和生词。'),
       M('rv-write', 'review', 60, 'p2.write', i => ({
         title: '修改本周写作' + (i < 145 ? ' + 中级语法第 ' + (i + 1) + ' 单元' : ''),
         detail: '把本周译错、写错的句子全部重写一遍，归纳错误类型' + (i < 145 ? '；再学一个蓝皮语法单元。' : '。'),
+        res: i < 145 ? [R('egu-blue', { n: i + 1 })] : null,
       })),
       T('rv-speak', 'speak', 30, '口语：本周话题串讲并录音', '把本周练过的 Part 1 话题连续答一遍，和周初的录音对比。'),
     ];
@@ -379,10 +454,10 @@ const TPL = {
   cpMock(test, target) {
     const n = tn(test);
     return [
-      T('cp-l', 'mock', 40, '检查点模考 · 听力：' + n, '严格按考试流程，不暂停、不回放。'),
-      T('cp-r', 'mock', 60, '检查点模考 · 阅读：' + n, '60 分钟内完成三篇并填好答案。'),
-      T('cp-w', 'mock', 60, '检查点模考 · 写作：Task 1 + Task 2', '共 60 分钟：小作文 20 分钟，大作文 40 分钟。'),
-      T('cp-s', 'mock', 20, '检查点模考 · 口语：Part 1–3 录音', '对着这套题的口语题目完整说一遍并录音。'),
+      T('cp-l', 'mock', 40, '检查点模考 · 听力：' + n, '严格按考试流程，不暂停、不回放。', [camR(test)]),
+      T('cp-r', 'mock', 60, '检查点模考 · 阅读：' + n, '60 分钟内完成三篇并填好答案。', [camR(test)]),
+      T('cp-w', 'mock', 60, '检查点模考 · 写作：Task 1 + Task 2', '共 60 分钟：小作文 20 分钟，大作文 40 分钟。', [camR(test)]),
+      T('cp-s', 'mock', 20, '检查点模考 · 口语：Part 1–3 录音', '对着这套题的口语题目完整说一遍并录音。', [camR(test)]),
       T('cp-score', 'review', 60, '对答案、估分，记到「统计」页', '达标线：' + target + '。没达标就在「设置」里把下一阶段的开始日期往后推 2–4 周。'),
     ];
   },
@@ -390,80 +465,85 @@ const TPL = {
     let wr;
     if (w === 0 || w === 3) {
       wr = M('write', 'write', 60, 'p3.w1', i => i < P3_WRITE.length
-        ? { title: '写作：小作文 · ' + tn(P3_WRITE[i]) + ' Task 1（限时 20 分钟）', detail: '写完送批改（老师或 AI），再对照 Simon 的同类型范文，抄下 3 个能直接用的表达。' }
-        : { title: '写作：小作文 · 近期考题 1 篇（限时 20 分钟）', detail: '题目从雅思哥的近期考题里选；写完送批改，对照同类型范文。' });
+        ? { title: '写作：小作文 · ' + tn(P3_WRITE[i]) + ' Task 1（限时 20 分钟）', detail: '写完送批改（老师或 AI），再对照 Simon 的同类型范文，抄下 3 个能直接用的表达。', res: [camR(P3_WRITE[i]), R('simon')] }
+        : { title: '写作：小作文 · 近期考题 1 篇（限时 20 分钟）', detail: '题目从雅思哥的近期考题里选；写完送批改，对照同类型范文。', res: [R('yasige'), R('simon')] });
     } else if (w === 1 || w === 4) {
       wr = M('write', 'write', 60, 'p3.w2', i => i < P3_WRITE.length
-        ? { title: '写作：大作文 · ' + tn(P3_WRITE[i]) + ' Task 2（限时 40 分钟）', detail: '先花 5 分钟列提纲再写；写完送批改，按意见改写最弱的一段。' }
-        : { title: '写作：大作文 · 近期考题 1 篇（限时 40 分钟）', detail: '题目从雅思哥的近期考题里选；先列提纲再写，写完送批改。' });
+        ? { title: '写作：大作文 · ' + tn(P3_WRITE[i]) + ' Task 2（限时 40 分钟）', detail: '先花 5 分钟列提纲再写；写完送批改，按意见改写最弱的一段。', res: [camR(P3_WRITE[i]), R('simon')] }
+        : { title: '写作：大作文 · 近期考题 1 篇（限时 40 分钟）', detail: '题目从雅思哥的近期考题里选；先列提纲再写，写完送批改。', res: [R('yasige'), R('simon')] });
     } else {
-      wr = T('write', 'write', 60, '写作复盘：重写本周最弱的一篇', '按批改意见整篇重写，把反复出现的错误记进「常犯错误」清单。');
+      wr = T('write', 'write', 60, '写作复盘：重写本周最弱的一篇', '按批改意见整篇重写，把反复出现的错误记进「常犯错误」清单。', [R('simon')]);
     }
     return [
       M('listen', 'listen', 60, 'p3.listen', i => {
-        if (i % 3 === 2) return { title: '听力复盘：错题重听 + 语料库听写', detail: '重听前两次做错的题，直到能听出答案句；再用语料库听写 20 分钟。' };
+        if (i % 3 === 2) {
+          const k = Math.floor(newIdx(i - 1) / 2);
+          return { title: '听力复盘：错题重听 + 语料库听写', detail: '重听前两次做错的题，直到能听出答案句；再用语料库听写 20 分钟。', res: k < P3_LISTEN.length ? [camR(P3_LISTEN[k]), R('wanglu')] : [R('wanglu')] };
+        }
         const n = newIdx(i), k = Math.floor(n / 2);
         return k < P3_LISTEN.length
-          ? { title: '听力：' + tn(P3_LISTEN[k]) + (n % 2 === 0 ? ' Part 1–2' : ' Part 3–4') + '（计时）', detail: '按考试节奏做完再对答案；每道错题逐句精听，记下没听出来的词和干扰项。' }
-          : { title: '听力二刷：重做错得最多的一套', detail: '阶段 3 的听力真题已做完。挑错得最多的一套重做，对比两次的错题。' };
+          ? { title: '听力：' + tn(P3_LISTEN[k]) + (n % 2 === 0 ? ' Part 1–2' : ' Part 3–4') + '（计时）', detail: '按考试节奏做完再对答案；每道错题逐句精听，记下没听出来的词和干扰项。', res: [camR(P3_LISTEN[k])] }
+          : { title: '听力二刷：重做错得最多的一套', detail: '阶段 3 的听力真题已做完。挑错得最多的一套重做，对比两次的错题。', res: [R('cam')] };
       }),
       M('read', 'read', 60, 'p3.read', i => {
-        if (i % 3 === 2) return { title: '阅读复盘：按题型重做错题', detail: '把前两篇的错题按题型归类重做，参考《阅读真经总纲》对应题型的解法；整理同义替换。' };
+        if (i % 3 === 2) return { title: '阅读复盘：按题型重做错题', detail: '把前两篇的错题按题型归类重做，参考《阅读真经总纲》对应题型的解法；整理同义替换。', res: [R('zhenjing')] };
         const n = newIdx(i);
         return n < P3_READ.length * 3
-          ? { title: '阅读：' + tn(P3_READ[Math.floor(n / 3)]) + ' Passage ' + (n % 3 + 1) + '（限时 20 分钟）', detail: '计时做完再对答案；每道错题找到原文定位句，写下错因：定位错、理解错，还是同义替换没认出。' }
-          : { title: '阅读二刷：重做错得最多的文章', detail: '阶段 3 的阅读真题已做完。挑错得最多的文章限时重做。' };
+          ? { title: '阅读：' + tn(P3_READ[Math.floor(n / 3)]) + ' Passage ' + (n % 3 + 1) + '（限时 20 分钟）', detail: '计时做完再对答案；每道错题找到原文定位句，写下错因：定位错、理解错，还是同义替换没认出。', res: [camR(P3_READ[Math.floor(n / 3)]), R('zhenjing')] }
+          : { title: '阅读二刷：重做错得最多的文章', detail: '阶段 3 的阅读真题已做完。挑错得最多的文章限时重做。', res: [R('cam')] };
       }),
       wr,
       M('speak', 'speak', 30, 'p3.speak', i => i % 2 === 0
-        ? { title: '口语：Part 2 话题 1 个并录音', detail: '题目来自雅思哥当季题库：准备 1 分钟，说 2 分钟。回听录音，补上卡壳处的表达后再说一遍。' }
-        : { title: '口语：Part 3 追问练习', detail: '接上次的 Part 2 话题，练 4–5 个延伸问题，每题说 4–6 句：观点 → 原因 → 例子。' }),
-      T('vocab', 'vocab', 30, '词汇与错题：15 个新词 + 翻错题本', '新词来自真题里的生词；把听力、阅读的错题本翻一遍。'),
+        ? { title: '口语：Part 2 话题 1 个并录音', detail: '题目来自雅思哥当季题库：准备 1 分钟，说 2 分钟。回听录音，补上卡壳处的表达后再说一遍。', res: [R('yasige'), R('speak10')] }
+        : { title: '口语：Part 3 追问练习', detail: '接上次的 Part 2 话题，练 4–5 个延伸问题，每题说 4–6 句：观点 → 原因 → 例子。', res: [R('yasige'), R('speak10')] }),
+      T('vocab', 'vocab', 30, '词汇与错题：15 个新词 + 翻错题本', '新词来自真题里的生词；把听力、阅读的错题本翻一遍。', [R('momo')]),
     ];
   },
   review3() {
     return [
-      T('rv-speak', 'speak', 60, '口语对练：完整模拟一次 Part 1–3', '找考友、陪练或 AI 当考官，全程录音；回听后记下 3 个要改的问题。'),
+      T('rv-speak', 'speak', 60, '口语对练：完整模拟一次 Part 1–3', '找考友、陪练或 AI 当考官，全程录音；回听后记下 3 个要改的问题。', [R('speak10')]),
       T('rv-lr', 'review', 90, '听力 + 阅读：本周错题全部重做', '重做本周所有错题，仍然错的抄进错题本。'),
-      T('rv-write', 'review', 60, '写作：整理本周批改意见', '把本周作文的批改意见汇总，更新「常犯错误」清单，背 5 个高分表达。'),
-      T('rv-vocab', 'review', 30, '复习本周单词和同义替换本', ''),
+      T('rv-write', 'review', 60, '写作：整理本周批改意见', '把本周作文的批改意见汇总，更新「常犯错误」清单，背 5 个高分表达。', [R('simon')]),
+      T('rv-vocab', 'review', 30, '复习本周单词和同义替换本', '', [R('momo')]),
     ];
   },
   mock() {
     const name = c => { const i = c.idx('p4.mock'); return i < P4_MOCK.length ? tn(P4_MOCK[i]) : '二刷错得最多的一套'; };
+    const res = c => { const i = c.idx('p4.mock'); return [i < P4_MOCK.length ? camR(P4_MOCK[i]) : R('cam')]; };
     return [
-      M('mk-l', 'mock', 40, 'p4.mock', (i, c) => ({ title: '模考 · 听力：' + name(c), detail: '严格按考试流程，不暂停、不回放。' })),
-      M('mk-r', 'mock', 60, null, (i, c) => ({ title: '模考 · 阅读：' + name(c), detail: '60 分钟内完成三篇并填好答案。' })),
-      T('mk-w', 'mock', 60, '模考 · 写作：Task 1 + Task 2', '共 60 分钟：小作文 20 分钟，大作文 40 分钟。考机考就在电脑上打字。'),
-      T('mk-s', 'mock', 20, '模考 · 口语：Part 1–3 录音', '对着这套题的口语题目完整说一遍并录音。'),
+      M('mk-l', 'mock', 40, 'p4.mock', (i, c) => ({ title: '模考 · 听力：' + name(c), detail: '严格按考试流程，不暂停、不回放。', res: res(c) })),
+      M('mk-r', 'mock', 60, null, (i, c) => ({ title: '模考 · 阅读：' + name(c), detail: '60 分钟内完成三篇并填好答案。', res: res(c) })),
+      M('mk-w', 'mock', 60, null, (i, c) => ({ title: '模考 · 写作：Task 1 + Task 2', detail: '共 60 分钟：小作文 20 分钟，大作文 40 分钟。考机考就在电脑上打字。', res: res(c) })),
+      M('mk-s', 'mock', 20, null, (i, c) => ({ title: '模考 · 口语：Part 1–3 录音', detail: '对着这套题的口语题目完整说一遍并录音。', res: res(c) })),
       T('mk-score', 'review', 60, '对答案、估分，记到「统计」页', '听力、阅读填答对题数；写作、口语按评分标准或批改结果估分。'),
     ];
   },
   replay() {
     const prev = c => { const i = c.last('p4.mock'); return i >= 0 && i < P4_MOCK.length ? tn(P4_MOCK[i]) : '上一套模考'; };
+    const res = c => { const i = c.last('p4.mock'); return [i >= 0 && i < P4_MOCK.length ? camR(P4_MOCK[i]) : R('cam')]; };
     return [
-      M('rp-l', 'listen', 60, null, (i, c) => ({ title: '复盘 · 听力：' + prev(c) + ' 的错题精听', detail: '每道错题逐句听到能写出答案句；统计错在哪个 Part、哪种题型。' })),
-      M('rp-r', 'read', 60, null, (i, c) => ({ title: '复盘 · 阅读：' + prev(c) + ' 的错题分析', detail: '每道错题找到定位句，写下错因；整理同义替换。' })),
-      T('rp-w', 'write', 60, '复盘 · 写作：重写模考作文', '按批改意见或范文，把两篇里较弱的一篇整篇重写。'),
-      T('rp-s', 'speak', 30, '复盘 · 口语：重录卡壳的题', '回听模考录音，把说得不顺的题补充素材后重录。'),
-      T('rp-v', 'vocab', 30, '词汇：复习 + 同义替换本', ''),
+      M('rp-l', 'listen', 60, null, (i, c) => ({ title: '复盘 · 听力：' + prev(c) + ' 的错题精听', detail: '每道错题逐句听到能写出答案句；统计错在哪个 Part、哪种题型。', res: res(c) })),
+      M('rp-r', 'read', 60, null, (i, c) => ({ title: '复盘 · 阅读：' + prev(c) + ' 的错题分析', detail: '每道错题找到定位句，写下错因；整理同义替换。', res: res(c) })),
+      T('rp-w', 'write', 60, '复盘 · 写作：重写模考作文', '按批改意见或范文，把两篇里较弱的一篇整篇重写。', [R('simon')]),
+      T('rp-s', 'speak', 30, '复盘 · 口语：重录卡壳的题', '回听模考录音，把说得不顺的题补充素材后重录。', [R('speak10')]),
+      T('rp-v', 'vocab', 30, '词汇：复习 + 同义替换本', '', [R('momo')]),
     ];
   },
   focus() {
     return [
-      T('sp-w2', 'write', 60, '写作：大作文 1 篇（限时 40 分钟）', '题目从雅思哥的近期考题里选；写完送批改。'),
-      T('sp-w1', 'write', 45, '写作：小作文 1 篇（限时 20 分钟）+ 范文', '写完对照同类型范文，补上漏掉的数据特征或概述句。'),
-      T('sp-s', 'speak', 60, '口语：当季题库 Part 2 串题 3 个 + Part 3', '用一个素材套多个话题；每个话题录音一遍。'),
-      T('sp-weak', 'review', 45, '听力 / 阅读：最弱题型专项练习', '根据最近两套模考的错题统计，挑错得最多的题型集中练。'),
-      T('sp-v', 'vocab', 30, '词汇：复习 + 同义替换本', ''),
+      T('sp-w2', 'write', 60, '写作：大作文 1 篇（限时 40 分钟）', '题目从雅思哥的近期考题里选；写完送批改。', [R('yasige'), R('simon')]),
+      T('sp-w1', 'write', 45, '写作：小作文 1 篇（限时 20 分钟）+ 范文', '写完对照同类型范文，补上漏掉的数据特征或概述句。', [R('simon')]),
+      T('sp-s', 'speak', 60, '口语：当季题库 Part 2 串题 3 个 + Part 3', '用一个素材套多个话题；每个话题录音一遍。', [R('yasige'), R('speak10')]),
+      T('sp-weak', 'review', 45, '听力 / 阅读：最弱题型专项练习', '根据最近两套模考的错题统计，挑错得最多的题型集中练。', [R('zhenjing')]),
+      T('sp-v', 'vocab', 30, '词汇：复习 + 同义替换本', '', [R('momo')]),
     ];
   },
   review4() {
     return [
-      T('rv-speak', 'speak', 60, '口语对练：完整模拟一次 Part 1–3', '找考友、陪练或 AI 当考官，全程录音；回听后记下 3 个要改的问题。'),
+      T('rv-speak', 'speak', 60, '口语对练：完整模拟一次 Part 1–3', '找考友、陪练或 AI 当考官，全程录音；回听后记下 3 个要改的问题。', [R('speak10')]),
       T('rv-err', 'review', 90, '本周两套模考的错题再过一遍', '只看仍然会错的题；更新错题本。'),
-      T('rv-write', 'review', 60, '写作：复习「常犯错误」清单和常用表达', '清单上的每个错误各造一个正确的句子；过一遍大小作文的结构。'),
-      T('rv-vocab', 'review', 30, '复习本周单词和同义替换本', ''),
+      T('rv-write', 'review', 60, '写作：复习「常犯错误」清单和常用表达', '清单上的每个错误各造一个正确的句子；过一遍大小作文的结构。', [R('simon')]),
+      T('rv-vocab', 'review', 30, '复习本周单词和同义替换本', '', [R('momo')]),
     ];
   },
   preexam() {
@@ -584,6 +664,7 @@ function resolveDay(date, state, today, progress) {
     const r = t.make ? t.make(i, c) : t;
     const o = { id: t.id, cat: t.cat, min: t.min, track: t.track || null, title: r.title, detail: r.detail || '' };
     if (t.track) o.idx = i;
+    if (Array.isArray(r.res) && r.res.length) o.res = r.res;
     return o;
   };
   if (L.rec && L.rec.tasks) {
@@ -592,7 +673,11 @@ function resolveDay(date, state, today, progress) {
     for (const t of templateFor(date, state.cfg)) tpl[t.id] = t;
     L.tasks = L.rec.tasks.map(ft => {
       const src = tpl[ft.id];
-      if (L.done[ft.id] || !src || !src.make || (src.track || null) !== (ft.track || null)) return ft;
+      const same = !!src && (src.track || null) === (ft.track || null);
+      if (L.done[ft.id] || !same || !src.make) {
+        if (same && !ft.res) { const res = live(src).res; if (res) return Object.assign({}, ft, { res }); }   // 旧存档里的任务没记资料，按模板补上
+        return ft;
+      }
       return Object.assign(live(src), { cat: ft.cat, min: ft.min });
     });
   } else {
@@ -734,6 +819,86 @@ function overallBand(l, r, w, s) {
   return Math.floor((l + r + w + s) / 4 * 2 + 0.5) / 2;
 }
 
+/* ================= 资料清单（「资料」页按它分组，任务里的 res 指向这里的编号） ================= */
+const BOOK_GROUPS = ['词汇', '语法', '发音和听力', '精读', '雅思真题', '阅读、写作、口语'];
+const BOOKS = [
+  { k: 'momo', g: '词汇', name: '墨墨背单词', type: 'App', note: '按遗忘曲线安排复习，全程使用。可以在「设置」里绑定，自动同步每天的背词进度。' },
+  { k: 'eudic', g: '词汇', name: '欧路词典', type: 'App', note: '查词和生词本' },
+  { k: 'ielts-words', g: '词汇', name: '《雅思词汇词根+联想记忆法（乱序版）》', type: '书', note: '阶段 2 起配合 App 用', q: '雅思词汇 乱序版' },
+  { k: 'egu', g: '语法', name: '《剑桥初级英语语法》（红皮）', type: '书', note: '阶段 1，每天 2 个单元', q: '剑桥初级英语语法', unit: '单元' },
+  { k: 'egu-blue', g: '语法', name: '《剑桥中级英语语法》（蓝皮）', type: '书', note: '阶段 2，每天 1 个单元', q: '剑桥中级英语语法', unit: '单元' },
+  { k: 'club', g: '语法', name: '旋元佑《文法俱乐部》', type: '书', note: '可选，看不懂长难句时读', q: '文法俱乐部' },
+  { k: 'phon', g: '发音和听力', name: '《赖世雄美语音标》', type: '书', note: '开头两周学音标', q: '赖世雄 美语音标', unit: '次' },
+  { k: 'bbc', g: '发音和听力', name: 'BBC Learning English', type: '网站 / App', note: '发音视频和 6 Minute English', q: 'BBC 6 Minute English' },
+  { k: 'daily', g: '发音和听力', name: '每日英语听力', type: 'App', note: '精听、听写、跟读' },
+  { k: 'wanglu', g: '发音和听力', name: '王陆《雅思王听力真题语料库》', type: '书', note: '阶段 2–3 听写，重点是第 3、4、5、11 章', q: '王陆 雅思听力语料库' },
+  { k: 'nce2', g: '精读', name: '《新概念英语 2》', type: '书', note: '阶段 1 精读、跟读、背诵', q: '新概念英语 第二册', unit: '课' },
+  { k: 'nce3', g: '精读', name: '《新概念英语 3》', type: '书', note: '阶段 2 精读', q: '新概念英语 第三册', unit: '课' },
+  { k: 'cam', g: '雅思真题', name: '《剑桥雅思官方真题集》10–20', type: '书', note: '剑 10–12 用于摸底、阶段 2 精读和检查点；剑 13–16 用于阶段 3；剑 17–20 留给阶段 4 模考。每册分开添加并选好册数，任务里会直接打开对应的那一册。', q: '剑桥雅思 真题 讲解' },
+  { k: 'xiaozhan', g: '雅思真题', name: '小站雅思', type: 'App', note: '真题在线练习和解析' },
+  { k: 'yasige', g: '雅思真题', name: '雅思哥', type: 'App', note: '当季口语题库、近期考题' },
+  { k: 'zhenjing', g: '阅读、写作、口语', name: '刘洪波《雅思阅读真经总纲》', type: '书', note: '题型解法和同义替换', q: '刘洪波 雅思阅读真经' },
+  { k: 'gu', g: '阅读、写作、口语', name: '顾家北《手把手教你雅思写作》', type: '书', note: '句子翻译 → 段落 → 整篇', q: '顾家北 雅思写作' },
+  { k: 'simon', g: '阅读、写作、口语', name: 'IELTS Simon', type: '网站', note: '前考官的范文，语言简单好模仿', q: 'IELTS Simon 雅思写作' },
+  { k: 'speak10', g: '阅读、写作、口语', name: '慎小嶷《十天突破雅思口语》', type: '书', note: '话题思路和常用表达', q: '十天突破雅思口语' },
+];
+const BOOK = {};
+for (const b of BOOKS) BOOK[b.k] = b;
+function cleanRes(a) {
+  if (!Array.isArray(a)) return null;
+  const out = [];
+  for (const x of a) {
+    if (!x || typeof x.k !== 'string' || !x.k) continue;
+    const o = { k: x.k.slice(0, 40) };
+    if (Number.isInteger(x.n) && x.n > 0) o.n = x.n;
+    if (Number.isInteger(x.vol) && x.vol > 0) o.vol = x.vol;
+    if (x.auto) o.auto = 1;
+    out.push(o);
+  }
+  return out.length ? out : null;
+}
+function camVol(name) {   // 从文件名或标题里认出剑雅第几册（10–20），认不出返回 0
+  const s = String(name || '');
+  const m = /(?:剑桥?雅?思?|cambridge|ielts|cam)\s*[-_ ]?\s*(1\d|20)(?!\d)/i.exec(s) || /(?:^|\D)(1\d|20)(?!\d)/.exec(s);
+  return m ? +m[1] : 0;
+}
+const COLLATOR = typeof Intl !== 'undefined' ? new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' }) : null;
+function natCmp(a, b) { return COLLATOR ? COLLATOR.compare(a, b) : (a < b ? -1 : a > b ? 1 : 0); }   // 文件名按数字自然排序：第 2 课排在第 10 课前面
+function parseBili(text) {   // 从 B 站链接或 BV 号里取出视频编号和分P
+  const s = String(text || '');
+  const m = /(BV[0-9A-Za-z]{10})(?![0-9A-Za-z])/.exec(s);
+  if (!m) return null;
+  const p = /[?&#]p=(\d{1,4})/.exec(s);
+  return { bvid: m[1], p: p ? Math.max(1, +p[1]) : 1 };
+}
+function biliSrc(bvid, p) { return 'https://player.bilibili.com/player.html?isOutside=true&bvid=' + bvid + '&p=' + (p || 1) + '&autoplay=0&danmaku=0&high_quality=1'; }
+function mmParse(j) {   // 墨墨「获取今日学习进度」的返回 → { finished, total, ms }，看不懂返回 null
+  const p = j && typeof j === 'object' ? ((j.data && j.data.progress) || j.progress) : null;
+  if (!p || typeof p !== 'object') return null;
+  const f = Number(p.finished), t = Number(p.total), ms = Number(p.study_time);
+  if (!Number.isFinite(f) || !Number.isFinite(t) || f < 0 || t < 0) return null;
+  return { finished: Math.floor(f), total: Math.floor(t), ms: Number.isFinite(ms) && ms > 0 ? Math.round(ms) : 0 };
+}
+
+/* ================= 学伴：给别人看的进度摘要（不含备注） ================= */
+const ST_CODE = { done: 'd', partial: 'p', missed: 'x', rest: 'r', leave: 'l', exam: 'e', future: 'f', todo: 't', none: 'n' };
+const ST_FROM_CODE = {};
+for (const k of Object.keys(ST_CODE)) ST_FROM_CODE[ST_CODE[k]] = k;
+function buildSummary(state, today) {
+  const cfg = state.cfg, L = dayLite(today, state), st = computeStats(state, today), ph = phaseOf(today, cfg);
+  let days = '';
+  for (let i = 13; i >= 0; i--) days += ST_CODE[statusOf(dayLite(addD(today, -i), state), today)];
+  let sc = null;
+  for (const x of state.scores) if (!sc || x.date >= sc.date) sc = x;
+  return {
+    v: 1, today, start: cfg.start, exam: cfg.exam, phase: ph, week: ph >= 1 && ph <= 4 ? weekNo(today, cfg) : 0,
+    type: L.type, st: statusOf(L, today), dc: L.doneCount, n: L.count, dm: L.doneMin, tm: L.totalMin,
+    streak: st.streak, best: st.best, checked: st.checked, required: st.required, leave: st.leave, minutes: st.minutes, days,
+    tracks: st.tracks.map(t => ({ name: t.name, value: t.value, total: t.total, unit: t.unit, behind: t.behind })),
+    score: sc ? { date: sc.date, label: sc.label, l: sc.l, r: sc.r, w: sc.w, s: sc.s, o: overallBand(sc.l, sc.r, sc.w, sc.s) } : null,
+  };
+}
+
 /* ================= 存档格式 ================= */
 function normalize(s) {
   const out = { v: 1, cfg: Object.assign({}, DEFAULT_CFG), days: {}, prep: {}, scores: [], lastBackup: null };
@@ -757,6 +922,8 @@ function normalize(s) {
             track: typeof t.track === 'string' ? t.track : null, title: String(t.title || ''), detail: String(t.detail || ''),
           };
           if (o.track && Number.isInteger(t.idx) && t.idx >= 0) o.idx = t.idx;
+          const res = cleanRes(t.res);
+          if (res) o.res = res;
           return o;
         });
       }
@@ -782,11 +949,17 @@ function normalize(s) {
   const qs = new URLSearchParams(location.search);
   const SIM = isDate(qs.get('today')) ? qs.get('today') : null;   // 网址加 ?today=2027-01-04 进入预览：假设今天是那一天，操作不保存
   const STORE_KEY = 'ielts-checkin-v1';
+  const PROFILES_KEY = 'ielts-checkin-profiles';   // 同一台设备上的使用者列表
+  const LIB_KEY = 'ielts-checkin-lib';             // 资料清单（文件本身存在 IndexedDB）
+  const KIND = { pdf: ['PDF', 'PDF'], audio: ['音', '音频'], video: ['视', '视频'], image: ['图', '图片'], other: ['文', '文件'], bili: ['B', 'B 站视频'] };   // 资料种类：图标字、名称（启动时读资料清单就要用，必须放在前面）
+  const keyOf = id => (id === 'main' ? STORE_KEY : STORE_KEY + ':' + id);   // 第一个使用者沿用原来的键名，旧数据不用搬
+  const mmKeyOf = id => 'ielts-checkin-mm:' + id;  // 墨墨凭证单独存放，不进备份
   const ONLINE_SITE = /^https?:$/.test(location.protocol);   // 作为网站打开（而不是双击本地文件）
   const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const MOBILE = IOS || /Android/i.test(navigator.userAgent);
   const view = document.getElementById('view');
   const toastEl = document.getElementById('toast');
-  const VIEWS = { today: viewToday, calendar: viewCalendar, stats: viewStats, plan: viewPlan, settings: viewSettings };
+  const VIEWS = { today: viewToday, calendar: viewCalendar, library: viewLibrary, plan: viewPlan, buddy: viewBuddy, stats: viewStats, settings: viewSettings, view: viewViewer };
 
   const PREP = [
     ['app-vocab', '装好墨墨背单词，选好高中或四级词书'],
@@ -811,30 +984,455 @@ function normalize(s) {
     { n: 2, what: '第一次完整模考（剑 12 Test 3）', target: '听力、阅读约 5 分' },
     { n: 3, what: '完整模考（剑 12 Test 4）', target: '听力、阅读 6–6.5 分' },
   ];
-  const RES = [
-    { g: '词汇', items: [['墨墨背单词', 'App', '按遗忘曲线安排复习，全程使用'], ['欧路词典', 'App', '查词和生词本'], ['《雅思词汇词根+联想记忆法（乱序版）》', '书', '阶段 2 起配合 App 用']] },
-    { g: '语法', items: [['《剑桥初级英语语法》（红皮）', '书', '阶段 1，每天 2 个单元'], ['《剑桥中级英语语法》（蓝皮）', '书', '阶段 2，每天 1 个单元'], ['旋元佑《文法俱乐部》', '书', '可选，看不懂长难句时读']] },
-    { g: '发音和听力', items: [['《赖世雄美语音标》', '书', '开头两周学音标'], ['BBC Learning English', '网站 / App', '发音视频和 6 Minute English'], ['每日英语听力', 'App', '精听、听写、跟读'], ['王陆《雅思王听力真题语料库》', '书', '阶段 2–3 听写，重点是第 3、4、5、11 章']] },
-    { g: '精读', items: [['《新概念英语 2》', '书', '阶段 1 精读、跟读、背诵'], ['《新概念英语 3》', '书', '阶段 2 精读']] },
-    { g: '雅思真题', items: [['《剑桥雅思官方真题集》10–20', '书', '剑 10–12 用于摸底、阶段 2 精读和检查点；剑 13–16 用于阶段 3；剑 17–20 留给阶段 4 模考'], ['小站雅思', 'App', '真题在线练习和解析'], ['雅思哥', 'App', '当季口语题库、近期考题']] },
-    { g: '阅读、写作、口语', items: [['刘洪波《雅思阅读真经总纲》', '书', '题型解法和同义替换'], ['顾家北《手把手教你雅思写作》', '书', '句子翻译 → 段落 → 整篇'], ['IELTS Simon', '网站', '前考官的范文，语言简单好模仿'], ['慎小嶷《十天突破雅思口语》', '书', '话题思路和常用表达']] },
-  ];
 
   let storageOk = true;
   try { localStorage.setItem(STORE_KEY + '-probe', '1'); localStorage.removeItem(STORE_KEY + '-probe'); } catch (e) { storageOk = false; }
+  let profiles = loadProfiles();
+  let pid = profiles.active;
   let state = load();
+  let lib = loadLib();
   let today = SIM || localToday();
   let route = parseHash();
   let calMonth = route.date ? route.date.slice(0, 7) : null;
   let pendingImport = null;
-  let resetArmed = false, resetTimer = 0, toastTimer = 0;
-  let cfgError = '', scoreError = '';
+  let resetArmed = false, resetTimer = 0, toastTimer = 0, delTimer = 0;
+  let cfgError = '', scoreError = '', profError = '', renError = '', biliErr = '', mmErr = '', mmDraft = '';
+  let renaming = false, delArmed = '', libEdit = '', biliFor = '', libPickBook = '', mmBusy = false;
+  let vwKey = '', vwUrl = '', vwRate = 1, vwIn = false;   // vwIn：是从网页里别的页面点进阅读页的（「返回」可以用浏览器后退）
 
   /* ---------- 存取 ---------- */
-  function load() { try { return normalize(JSON.parse(localStorage.getItem(STORE_KEY) || 'null')); } catch (e) { return normalize(null); } }
+  function loadOf(id) { try { return normalize(JSON.parse(localStorage.getItem(keyOf(id)) || 'null')); } catch (e) { return normalize(null); } }
+  function load() { return loadOf(pid); }
   function save() {
     if (SIM) return;   // 预览模式不保存
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+    try { localStorage.setItem(keyOf(pid), JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+
+  /* ---------- 使用者：同一台设备上每人一份独立的进度 ---------- */
+  function loadProfiles() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(PROFILES_KEY) || 'null'); } catch (e) {}
+    const list = [];
+    if (p && Array.isArray(p.list)) {
+      for (const x of p.list) {
+        if (x && typeof x.id === 'string' && /^[a-z0-9]{1,16}$/.test(x.id) && !list.some(y => y.id === x.id)) list.push({ id: x.id, name: String(x.name || '').trim().slice(0, 20) || '未命名' });
+      }
+    }
+    if (!list.length) list.push({ id: 'main', name: '我' });   // 最早那份数据，键名一直没变
+    return { active: p && list.some(x => x.id === p.active) ? p.active : list[0].id, list };
+  }
+  function saveProfiles() { if (!SIM) try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); } catch (e) {} }
+  function nameOf(id) { const p = profiles.list.find(x => x.id === id); return p ? p.name : ''; }
+  function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3); }
+  function typing() { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search|url|password|number|email|tel)$/.test(a.type))); }
+  function armDel(id) {   // 删除要点两次：第一次只是变成「再点一次确认」，5 秒后恢复
+    delArmed = id;
+    clearTimeout(delTimer);
+    delTimer = setTimeout(() => { delArmed = ''; render(); }, 5000);
+    render();
+  }
+  function afterSwitch() { calMonth = null; pendingImport = null; resetArmed = false; cfgError = ''; scoreError = ''; renaming = false; renError = ''; delArmed = ''; mmErr = ''; mmDraft = ''; }
+  function switchProfile(id) {
+    if (SIM || id === pid || !profiles.list.some(p => p.id === id)) return;
+    pid = id; profiles.active = id; saveProfiles();
+    state = load(); afterSwitch();
+    render(); toast('现在是「' + nameOf(id) + '」的进度');
+    mmRefresh(false);
+  }
+  function addProfile(name) {
+    name = String(name || '').trim().slice(0, 20);
+    if (!name) return '请填一个名字';
+    if (profiles.list.length >= 8) return '最多添加 8 个使用者';
+    if (profiles.list.some(p => p.name === name)) return '已经有叫「' + name + '」的使用者了';
+    const id = rid();
+    profiles.list.push({ id, name });
+    saveProfiles();
+    switchProfile(id);
+    return '';
+  }
+  function renameProfile(name) {
+    name = String(name || '').trim().slice(0, 20);
+    if (!name) return '请填一个名字';
+    if (profiles.list.some(p => p.name === name && p.id !== pid)) return '已经有叫「' + name + '」的使用者了';
+    profiles.list.find(p => p.id === pid).name = name;
+    saveProfiles();
+    return '';
+  }
+  function deleteProfile() {
+    if (SIM || profiles.list.length < 2) return;
+    const name = nameOf(pid);
+    try { localStorage.removeItem(keyOf(pid)); localStorage.removeItem(mmKeyOf(pid)); } catch (e) {}
+    profiles.list = profiles.list.filter(p => p.id !== pid);
+    pid = profiles.list[0].id; profiles.active = pid; saveProfiles();
+    state = load(); afterSwitch();
+    render(); toast('已删除「' + name + '」的全部记录');
+  }
+
+  /* ---------- 墨墨背单词：读当天的背词进度（凭证只存本机，不进备份，也不给学伴看） ---------- */
+  const MM_URL = 'https://open.maimemo.com/open/api/v1/memo/study/get_study_progress';
+  function mmLoad(id) {
+    try { const o = JSON.parse(localStorage.getItem(mmKeyOf(id || pid)) || 'null'); return o && typeof o.token === 'string' && o.token ? o : null; } catch (e) { return null; }
+  }
+  function mmStore(o) { if (SIM) return; try { if (o) localStorage.setItem(mmKeyOf(pid), JSON.stringify(o)); else localStorage.removeItem(mmKeyOf(pid)); } catch (e) {} }
+  function mmToday(id) { const o = mmLoad(id); return o && o.last && o.last.date === today ? o.last : null; }
+  async function mmCall(token) {
+    try {
+      const res = await fetch(MM_URL, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}', cache: 'no-store' });
+      let j = null;
+      try { j = await res.json(); } catch (e) {}
+      if (res.status === 401 || res.status === 403) return { err: '凭证无效或已经失效，请在墨墨里重新复制一次' };
+      const msg = j && Array.isArray(j.errors) && j.errors[0] && j.errors[0].msg ? '：' + String(j.errors[0].msg).slice(0, 80) : '';
+      if (!res.ok) return { err: '墨墨暂时没有响应（' + res.status + '）' + msg };
+      const p = mmParse(j);
+      return p ? { p } : { err: '墨墨返回的数据看不懂，可能是接口调整了' + msg };
+    } catch (e) { return { err: '连不上墨墨，检查一下网络再试' }; }
+  }
+  async function mmRefresh(force) {
+    if (SIM || mmBusy) return;
+    const o = mmLoad();
+    if (!o || (!force && o.last && o.last.date === today && Date.now() - (o.last.t || 0) < 120000)) return;
+    const who = pid;
+    mmBusy = true;
+    if (force) render();
+    const res = await mmCall(o.token);
+    mmBusy = false;
+    if (who !== pid) return;   // 中途切换了使用者
+    mmErr = res.err || '';
+    if (res.p) {
+      const cur = mmLoad();
+      if (cur && cur.token === o.token) { cur.last = Object.assign({ date: today, t: Date.now() }, res.p); mmStore(cur); }
+      mmAuto();
+    }
+    if ((force || !typing()) && ['today', 'calendar', 'settings', 'buddy'].indexOf(route.view) >= 0) render();
+  }
+  async function mmBind(token) {
+    token = String(token || '').trim().replace(/^Bearer\s+/i, '');
+    mmDraft = token;
+    if (!token) { mmErr = '先把凭证粘贴进来'; render(); return; }
+    if (/\s/.test(token) || token.length < 8) { mmErr = '凭证格式不对，请重新复制'; render(); return; }
+    if (mmBusy) return;
+    mmBusy = true; mmErr = ''; render();
+    const who = pid, res = await mmCall(token);
+    mmBusy = false;
+    if (who !== pid) return;
+    if (res.err) { mmErr = res.err; render(); return; }
+    mmStore({ token, auto: true, last: Object.assign({ date: today, t: Date.now() }, res.p) });
+    mmErr = ''; mmDraft = '';
+    render(); toast('墨墨已绑定：今天 ' + res.p.finished + ' / ' + res.p.total + ' 词');
+    mmAuto();
+  }
+  function mmAuto() {   // 墨墨当天的词背完了：自动勾上标了 auto 的背单词任务（每天只自动勾一次，手动取消后不再勾）
+    const o = mmLoad(), p = o && o.last;
+    if (!o || o.auto === false || !p || p.date !== today || o.ticked === today || !(p.total > 0) || p.finished < p.total || new Date().getHours() < 4 || typing()) return;
+    const day = resolveDay(today, state, today);
+    if (!day.count || day.leave || day.checked) return;
+    const names = [];
+    for (const t of day.tasks) {
+      if (!day.done[t.id] && (t.res || []).some(x => x.k === 'momo' && x.auto) && setTask(state, today, t.id, true, today)) names.push(t.title.split('：')[0]);
+    }
+    o.ticked = today;
+    mmStore(o);
+    if (names.length) { save(); render(); toast('墨墨今天的单词背完了，已自动勾上「' + names.join('、') + '」'); }
+  }
+
+  /* ---------- 资料：本机文件存在 IndexedDB，B 站视频只存链接 ---------- */
+  function kindOf(name, type) {
+    const n = String(name).toLowerCase(), t = String(type || '');
+    if (t === 'application/pdf' || /\.pdf$/.test(n)) return 'pdf';
+    if (/^audio\//.test(t) || /\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/.test(n)) return 'audio';
+    if (/^video\//.test(t) || /\.(mp4|m4v|webm|mov|mkv)$/.test(n)) return 'video';
+    if (/^image\//.test(t) || /\.(jpe?g|png|gif|webp|bmp)$/.test(n)) return 'image';
+    return 'other';
+  }
+  function loadLib() {
+    try {
+      const o = JSON.parse(localStorage.getItem(LIB_KEY) || 'null');
+      if (o && Array.isArray(o.items)) return { items: o.items.filter(it => it && typeof it.id === 'string' && typeof it.book === 'string' && KIND[it.kind] && Array.isArray(it.parts)) };
+    } catch (e) {}
+    return { items: [] };
+  }
+  function saveLib() { try { localStorage.setItem(LIB_KEY, JSON.stringify(lib)); } catch (e) { toast('资料清单没保存成功：浏览器存储满了'); } }
+  let dbp = null;
+  function idb(mode, fn) {
+    if (!dbp) dbp = new Promise((res, rej) => {
+      if (!window.indexedDB) { rej(new Error('这个浏览器不能在本机存文件')); return; }
+      const q = indexedDB.open('ielts-checkin', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('files');
+      q.onsuccess = () => res(q.result);
+      q.onerror = () => rej(q.error);
+    });
+    return dbp.then(d => new Promise((res, rej) => {
+      const tx = d.transaction('files', mode), req = fn(tx.objectStore('files'));
+      tx.oncomplete = () => res(req ? req.result : undefined);
+      tx.onerror = tx.onabort = () => rej(tx.error || new Error('存储失败'));
+    }));
+  }
+  const fileGet = id => idb('readonly', s => s.get(id));
+  const filePut = (id, blob) => idb('readwrite', s => { s.put(blob, id); });
+  const fileDel = ids => idb('readwrite', s => { ids.forEach(id => s.delete(id)); });
+  function fmtSize(n) { return n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : n >= 1048576 ? (n / 1048576).toFixed(n >= 104857600 ? 0 : 1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function stripExt(n) { return String(n).replace(/\.[^.]{1,5}$/, ''); }
+  function shortName(k) { const b = BOOK[k]; return b ? b.name.replace(/[《》]/g, '').replace(/（[^）]*）/g, '') : ''; }
+  async function addFiles(book, files) {
+    if (SIM || !files.length) return;
+    const groups = {};
+    for (const f of files) { const k = kindOf(f.name, f.type); (groups[k] = groups[k] || []).push(f); }
+    const batches = [];
+    for (const k of Object.keys(groups)) {
+      const fs = groups[k].sort((a, b) => natCmp(a.name, b.name));
+      if (k === 'pdf' || k === 'other') fs.forEach(f => batches.push([k, [f]])); else batches.push([k, fs]);
+    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    toast('正在保存 ' + files.length + ' 个文件…');
+    let added = 0;
+    for (const [k, fs] of batches) {
+      const title = fs.length > 1 ? (shortName(book) ? shortName(book) + ' ' : '') + KIND[k][1] + '（' + fs.length + ' 个文件）' : stripExt(fs[0].name).slice(0, 60);
+      const it = { id: rid(), book, kind: k, title, parts: [], added: new Date().toISOString(), map: !!(BOOK[book] && BOOK[book].unit) && fs.length > 1, start: 1 };
+      if (book === 'cam') it.vol = camVol(fs[0].name);
+      try {
+        for (const f of fs) { const fid = rid(); await filePut(fid, f); it.parts.push({ fid, name: f.name.slice(0, 120), type: f.type || '', size: f.size }); }
+      } catch (e) {
+        fileDel(it.parts.map(p => p.fid)).catch(() => {});
+        render();
+        toast(e && e.name === 'QuotaExceededError' ? '存储空间不够，「' + fs[0].name + '」没有保存' : '文件没有保存成功：' + ((e && e.message) || '原因不明'));
+        return;
+      }
+      lib.items.push(it); added++;
+      saveLib();
+    }
+    render(); toast('已添加 ' + added + ' 份资料');
+  }
+  function addBili(book, url, title) {
+    const b = parseBili(url);
+    if (!b) return '没认出 B 站视频。请在视频页复制完整链接（里面有 BV 开头的编号）；b23.tv 短链接要先在浏览器里打开，再复制地址栏里的链接';
+    title = String(title || '').trim().slice(0, 60);
+    const it = { id: rid(), book, kind: 'bili', bvid: b.bvid, title: title || 'B 站视频 ' + b.bvid, parts: [], added: new Date().toISOString(), map: !!(BOOK[book] && BOOK[book].unit), start: 1 };
+    if (book === 'cam') it.vol = camVol(title);
+    lib.items.push(it);
+    saveLib();
+    return '';
+  }
+  function delItem(id) {
+    const it = lib.items.find(x => x.id === id);
+    if (!it) return;
+    lib.items = lib.items.filter(x => x.id !== id);
+    saveLib();
+    if (it.parts.length) fileDel(it.parts.map(p => p.fid)).catch(() => {});
+    delArmed = ''; libEdit = '';
+    render(); toast('已删除「' + it.title + '」');
+  }
+  function itemsFor(x) {   // 任务要用的资料 → 资料库里对应的那几份（剑雅按册数挑）
+    let list = lib.items.filter(it => it.book === x.k);
+    if (x.k === 'cam' && x.vol) { const exact = list.filter(it => it.vol === x.vol); list = exact.length ? exact : list.filter(it => !it.vol); }
+    return list;
+  }
+  function partFor(it, n) {   // 第 n 课对应这份资料的第几个文件 / 第几P，对不上返回 0
+    if (!it.map || !n) return 0;
+    const p = (it.start || 1) + n - 1;
+    return it.kind === 'bili' || p <= it.parts.length ? p : 0;
+  }
+  function resRow(t, date) {
+    const out = [];
+    for (const x of t.res || []) {
+      if (x.k === 'momo') {
+        if (SIM || date !== today || out.some(s => s.indexOf('data-act="mmRefresh"') >= 0 || s.indexOf('#settings/momo') >= 0)) continue;
+        if (!mmLoad()) { out.push('<a class="rb muted" href="#settings/momo">绑定墨墨，自动同步背词进度</a>'); continue; }
+        const p = mmToday();
+        out.push('<span class="mm">' + (p ? '墨墨今日 ' + p.finished + ' / ' + p.total + ' 词 · 学习 ' + Math.round(p.ms / 60000) + ' 分钟' : mmBusy ? '正在读取墨墨进度…' : '还没读到墨墨今天的进度') + '</span><button class="link" data-act="mmRefresh">刷新</button>');
+        continue;
+      }
+      const unit = BOOK[x.k] && BOOK[x.k].unit;
+      for (const it of itemsFor(x).slice(0, 3)) {
+        const part = partFor(it, x.n);
+        let label = KIND[it.kind][1] + (part && unit ? ' · 第 ' + x.n + ' ' + unit : ' · ' + it.title);
+        if (label.length > 36) label = label.slice(0, 35) + '…';
+        out.push('<a class="rb" href="#view/' + it.id + (part ? '/' + part : '') + '">' + esc(label) + '</a>');
+      }
+    }
+    return out.length ? '<div class="res">' + out.join('') + '</div>' : '';
+  }
+
+  /* ---------- 学伴 ---------- */
+  const ST_LINE = { done: '今天已打卡', partial: '今天学了一部分', todo: '今天还没开始', rest: '今天休息', leave: '今天请假', exam: '今天考试', none: '今天没有安排', missed: '缺卡', future: '' };
+  function mk(code, pct) {
+    switch (code) {
+      case 'done': return '<span class="mk mk-done">✓</span>';
+      case 'partial': return '<span class="mk mk-part" style="--p:' + (pct === undefined ? 50 : pct) + '"></span>';
+      case 'missed': return '<span class="mk mk-miss">✕</span>';
+      case 'rest': return '<span class="mk mk-txt">休</span>';
+      case 'leave': return '<span class="mk mk-txt">假</span>';
+      case 'exam': return '<span class="mk mk-flag">考</span>';
+      case 'todo': return '<span class="mk mk-todo"></span>';
+      default: return '<span class="mk mk-none"></span>';
+    }
+  }
+  function buddyCard(name, s, o) {
+    let h = '<section class="card bd" aria-label="' + esc(name) + ' 的进度"><div class="bd-h"><h3>' + esc(name) + '</h3>' + (o.me ? '<span class="chip cur">当前</span>' : '') + '</div>';
+    if (s.type === 'before') h += '<p class="bd-st">' + mk('none') + '<b>还有 ' + diffD(s.start, s.today) + ' 天开始</b></p>';
+    else if (s.type === 'after') h += '<p class="bd-st">' + mk('none') + '<b>计划已结束</b></p>';
+    else {
+      h += '<p class="bd-st">' + mk(s.st, s.n ? Math.round(s.dc / s.n * 100) : 0) + '<b>' + (ST_LINE[s.st] || '') + '</b>' + (s.n ? '<span class="sub">' + s.dc + ' / ' + s.n + ' 项 · ' + hrs(s.dm) + ' / ' + hrs(s.tm) + ' 小时</span>' : '') + '</p>';
+      if (s.n) h += meter(s.dm, s.tm);
+    }
+    h += '<dl class="bd-nums"><div><dt>连续打卡</dt><dd>' + s.streak + '<small> 天</small></dd></div><div><dt>累计打卡</dt><dd>' + s.checked + '<small> 天</small></dd></div>' +
+      '<div><dt>累计学习</dt><dd>' + hrs(s.minutes) + '<small> 小时</small></dd></div>' + (s.required ? '<div><dt>完成率</dt><dd>' + Math.round(s.checked / s.required * 100) + '<small>%</small></dd></div>' : '') + '</dl>';
+    if (s.type !== 'before') {
+      let strip = '', nd = 0, nx = 0;
+      for (let i = 0; i < 14; i++) {
+        const d = addD(s.today, i - 13), code = ST_FROM_CODE[s.days[i]] || 'none';
+        if (code === 'done') nd++; else if (code === 'missed') nx++;
+        strip += '<span title="' + md(d) + ' ' + (ST_LABEL[code] || '') + '">' + mk(code) + '</span>';
+      }
+      h += '<div class="sub">最近 14 天</div><div class="strip" role="img" aria-label="最近 14 天：打卡 ' + nd + ' 天，缺卡 ' + nx + ' 天">' + strip + '</div>';
+    }
+    if (s.phase >= 1 && s.phase <= 4) h += '<p class="sub" style="margin-top:10px">阶段 ' + s.phase + ' · ' + PHASES[s.phase].name + ' · 第 ' + s.week + ' 周</p>';
+    if (s.tracks.length) {
+      h += '<div class="rows">' + s.tracks.map(t => '<div class="row"><div class="r-l">' + esc(t.name) + '<small>' + (t.behind ? '比计划慢 ' + t.behind + ' 次' : '跟上计划') + '</small></div>' + meter(t.value, t.total) +
+        '<div class="r-v">' + t.value + ' / ' + t.total + ' ' + esc(t.unit) + '</div></div>').join('') + '</div>';
+    }
+    if (s.score) h += '<p class="sub" style="margin-top:10px">最近模考 ' + md(s.score.date) + (s.score.label ? '（' + esc(s.score.label) + '）' : '') + '：' + (s.score.o === null ? '只记了部分科目' : '总分 <b>' + s.score.o.toFixed(1) + '</b>') + '</p>';
+    if (o.mm) h += '<p class="sub">墨墨今日 ' + o.mm.finished + ' / ' + o.mm.total + ' 词 · 学习 ' + Math.round(o.mm.ms / 60000) + ' 分钟</p>';
+    if (o.acts) h += '<div class="bd-acts">' + o.acts + '</div>';
+    return h + '</section>';
+  }
+  function viewBuddy() {
+    let h = '<h1 class="page">学伴</h1><p class="sub" style="margin:-8px 0 16px">每人一份独立的进度，互不影响；在这里看彼此每天的打卡情况。</p>';
+    h += '<div class="buddies">' + profiles.list.map(p => {
+      const me = p.id === pid;
+      let acts = '';
+      if (!SIM) {
+        if (!me) acts = '<button class="btn" data-act="switchProfile" data-id="' + p.id + '">切换到「' + esc(p.name) + '」</button>';
+        else if (renaming) {
+          acts = '<form class="inline-form" id="ren-form" novalidate><input type="text" id="ren-name" maxlength="20" value="' + esc(p.name) + '" aria-label="新名字"><button class="btn primary" type="submit">保存</button><button class="btn" type="button" data-act="renCancel">取消</button></form>' +
+            (renError ? '<p class="err" role="alert">⚠ ' + esc(renError) + '</p>' : '');
+        } else {
+          acts = '<button class="btn" data-act="renStart">改名字</button>' + (profiles.list.length > 1 ? '<button class="btn danger" data-act="delProfile">' + (delArmed === 'profile' ? '再点一次，删除「' + esc(p.name) + '」的全部记录' : '删除这个使用者') + '</button>' : '');
+        }
+      }
+      return buddyCard(p.name, buildSummary(me ? state : loadOf(p.id), today), { me, acts, mm: SIM ? null : mmToday(p.id) });
+    }).join('') + '</div>';
+    if (!SIM) {
+      h += '<h2 class="sec">添加使用者</h2><form class="card form" id="add-form" novalidate><p class="sub full">和别人共用这台设备时，给每人建一个使用者：打卡记录、成绩、计划日期各管各的。在上面的卡片里切换，顶部会显示当前是谁。</p>' +
+        '<label class="full">名字<input type="text" id="add-name" maxlength="20" placeholder="例如 小明"></label>' +
+        '<div class="act"><button class="btn primary" type="submit">添加并切换过去</button></div>' + (profError ? '<p class="err full" role="alert">⚠ ' + esc(profError) + '</p>' : '') + '</form>';
+    }
+    h += '<h2 class="sec">各用各的手机</h2><div class="card" style="padding:14px 16px"><p class="sub">两个人在各自的手机或平板上打开同一个网址，进度本来就互不影响。隔着设备互看进度需要把进度同步到网上，这个功能还没有开通。</p></div>';
+    return h;
+  }
+
+  /* ---------- 资料页 ---------- */
+  function seg(cur) {
+    return '<nav class="seg" aria-label="资料与学习计划"><a href="#library"' + (cur === 'library' ? ' class="on" aria-current="page"' : '') + '>资料</a><a href="#plan"' + (cur === 'plan' ? ' class="on" aria-current="page"' : '') + '>学习计划</a></nav>';
+  }
+  function usedSoon() {   // 接下来 7 天的任务要用到哪些资料
+    const set = new Set(), cfg = state.cfg, prog = buildProgress(state);
+    let d = today < cfg.start ? cfg.start : today;
+    for (let i = 0; i < 7 && d <= cfg.exam; i++, d = addD(d, 1)) for (const t of resolveDay(d, state, today, prog).tasks) for (const x of t.res || []) set.add(x.k);
+    return set;
+  }
+  function viewLibrary() {
+    const soon = usedSoon();
+    let h = seg('library') + '<p class="sub" style="margin:0 0 4px">把电子书、音频和视频放进来，学习时点任务下面的按钮就能直接打开。文件只存在这台设备的这个浏览器里，不会上传；视频可以贴 B 站链接。</p><p class="hint" id="lib-usage"></p>';
+    for (const g of BOOK_GROUPS) h += '<h2 class="sec">' + g + '</h2><div class="card">' + BOOKS.filter(b => b.g === g).map(b => bookBlock(b, soon.has(b.k))).join('') + '</div>';
+    h += '<h2 class="sec">其他</h2><div class="card">' + bookBlock({ k: 'other', name: '其他资料', type: '', note: '不属于上面任何一本的，比如官方样题、自己整理的笔记。' }, false) + '</div>';
+    if (!SIM) h += '<input type="file" id="lib-file" multiple data-chg="libFiles" accept=".pdf,application/pdf,audio/*,video/*,image/*" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">';
+    return h;
+  }
+  function bookBlock(b, soon) {
+    const items = lib.items.filter(it => it.book === b.k);
+    let h = '<div class="bk" id="bk-' + b.k + '"><div class="bk-h"><b>' + esc(b.name) + '</b>' + (b.type ? '<span class="chip">' + esc(b.type) + '</span>' : '') + (soon ? '<span class="chip cur">这周要用</span>' : '') + '</div>' + (b.note ? '<p class="sub">' + esc(b.note) + '</p>' : '');
+    if (items.length) h += '<ul class="items">' + items.map(itemRow).join('') + '</ul>';
+    if (b.k === 'momo') return h + (SIM ? '' : '<div class="bk-acts"><a class="link" href="#settings/momo">' + (mmLoad() ? '已绑定，查看同步情况' : '绑定墨墨，自动同步背词进度') + '</a></div>') + '</div>';
+    if (b.type === 'App' || SIM) return h + '</div>';
+    h += '<div class="bk-acts"><button class="link" data-act="libPick" data-book="' + b.k + '">添加文件</button><button class="link" data-act="biliOpen" data-book="' + b.k + '">添加 B 站视频</button>' +
+      (b.q ? '<a class="link" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent(b.q) + '" target="_blank" rel="noopener">去 B 站找视频</a>' : '') + '</div>';
+    if (biliFor === b.k) {
+      h += '<form class="inline-form" id="bili-form" data-book="' + b.k + '" novalidate><input type="text" id="bili-url" inputmode="url" autocomplete="off" placeholder="粘贴 B 站视频链接或 BV 号" aria-label="B 站视频链接"><input type="text" id="bili-title" maxlength="60" placeholder="名称（可不填）" aria-label="名称">' +
+        '<button class="btn primary" type="submit">添加</button><button class="btn" type="button" data-act="biliCancel">取消</button></form>' + (biliErr ? '<p class="err" role="alert">⚠ ' + esc(biliErr) + '</p>' : '');
+    }
+    return h + '</div>';
+  }
+  function itemRow(it) {
+    const k = KIND[it.kind] || KIND.other, b = BOOK[it.book];
+    const size = it.parts.reduce((a, p) => a + (p.size || 0), 0);
+    const meta = [k[1]];
+    if (it.parts.length > 1) meta.push(it.parts.length + ' 个文件');
+    if (size) meta.push(fmtSize(size));
+    if (it.book === 'cam') meta.push(it.vol ? '剑 ' + it.vol : '没选册数');
+    if (it.map && b && b.unit) meta.push('第 1 ' + b.unit + '对应' + (it.kind === 'bili' ? '第 ' + (it.start || 1) + 'P' : '第 ' + (it.start || 1) + ' 个文件'));
+    let h = '<li><div class="item"><span class="ic" aria-hidden="true">' + k[0] + '</span><span class="nm"><b>' + esc(it.title) + '</b><span class="sub">' + esc(meta.join(' · ')) + '</span></span>' +
+      '<a class="btn" href="#view/' + it.id + '">打开</a>' + (SIM ? '' : '<button class="link" data-act="libEdit" data-id="' + it.id + '">' + (libEdit === it.id ? '收起' : '调整') + '</button>') + '</div>';
+    if (libEdit === it.id && !SIM) {
+      h += '<div class="item-set"><label>名称<input type="text" data-chg="libTitle" data-id="' + it.id + '" maxlength="60" value="' + esc(it.title) + '"></label>';
+      if (it.book === 'cam') {
+        let opts = '<option value="0">没选</option>';
+        for (let v = 10; v <= 20; v++) opts += '<option value="' + v + '"' + (it.vol === v ? ' selected' : '') + '>剑 ' + v + '</option>';
+        h += '<label>第几册<select data-chg="libVol" data-id="' + it.id + '">' + opts + '</select></label>';
+      }
+      if (b && b.unit && (it.kind === 'bili' || it.parts.length > 1)) {
+        h += '<label class="chk"><input type="checkbox" data-chg="libMap" data-id="' + it.id + '"' + (it.map ? ' checked' : '') + '>从任务打开时，直接跳到这一' + b.unit + '对应的' + (it.kind === 'bili' ? '分P' : '文件') + '</label>';
+        if (it.map) h += '<label>第 1 ' + b.unit + '是第几个' + (it.kind === 'bili' ? '分P' : '文件') + '<input type="number" min="1" max="999" step="1" inputmode="numeric" data-chg="libStart" data-id="' + it.id + '" value="' + (it.start || 1) + '"></label>';
+      }
+      h += '<div class="act"><button class="btn danger" data-act="libDel" data-id="' + it.id + '">' + (delArmed === it.id ? '再点一次确认删除' : '删除这份资料') + '</button></div></div>';
+    }
+    return h + '</li>';
+  }
+  function libUsage() {
+    const el = document.getElementById('lib-usage');
+    if (!el) return;
+    const size = lib.items.reduce((a, it) => a + it.parts.reduce((s, p) => s + (p.size || 0), 0), 0);
+    el.textContent = lib.items.length ? '已放入 ' + lib.items.length + ' 份资料' + (size ? '，共 ' + fmtSize(size) : '') + '。' : '还没有放入资料。';
+    if (navigator.storage && navigator.storage.estimate) {
+      navigator.storage.estimate().then(e => { if (e && e.quota && document.body.contains(el)) el.textContent += '这个浏览器大约还能存 ' + fmtSize(Math.max(0, e.quota - (e.usage || 0))) + '。'; }).catch(() => {});
+    }
+  }
+
+  /* ---------- 阅读页：PDF、音频、视频、图片、B 站 ---------- */
+  function curItem() { return lib.items.find(x => x.id === route.arg) || null; }
+  function viewViewer() {
+    const it = curItem();
+    if (!it) return '<p class="empty">这份资料不存在，可能已经删除了。<a class="link" href="#library">回到资料</a></p>';
+    const n = it.kind === 'bili' ? 0 : it.parts.length;
+    let part = Math.max(1, parseInt(route.arg2, 10) || 1);
+    if (n) part = Math.min(part, n);
+    let h = '<div class="vw-h"><button class="btn" data-act="back">‹ 返回</button><h1>' + esc(it.title) + '</h1></div>';
+    if (it.kind === 'bili' || n > 1) {
+      h += '<div class="vw-nav"><button class="btn" data-act="part" data-to="' + (part - 1) + '"' + (part <= 1 ? ' disabled' : '') + '>‹ 上一个</button>';
+      h += n > 1
+        ? '<select data-chg="partSel" aria-label="选择文件">' + it.parts.map((p, i) => '<option value="' + (i + 1) + '"' + (i + 1 === part ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(p.name) + '</option>').join('') + '</select>'
+        : '<span class="sub">第 ' + part + ' P</span>';
+      h += '<button class="btn" data-act="part" data-to="' + (part + 1) + '"' + (n && part >= n ? ' disabled' : '') + '>下一个 ›</button></div>';
+    }
+    h += '<div id="vw-slot" data-part="' + part + '"></div>';
+    if (it.kind === 'bili') h += '<p class="foot"><a class="link" href="https://www.bilibili.com/video/' + esc(it.bvid) + '/?p=' + part + '" target="_blank" rel="noopener">在 B 站打开</a>：网页里嵌入的播放器画质较低，到 B 站登录后看更清楚。</p>';
+    return h;
+  }
+  async function mountViewer() {
+    const slot = document.getElementById('vw-slot'), it = curItem();
+    if (!slot || !it) return;
+    const key = vwKey, part = +slot.dataset.part || 1;
+    if (it.kind === 'bili') {
+      slot.innerHTML = '<iframe class="frame video" src="' + esc(biliSrc(it.bvid, part)) + '" title="' + esc(it.title) + '" allowfullscreen allow="fullscreen; picture-in-picture; encrypted-media" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      return;
+    }
+    const p = it.parts[part - 1];
+    if (!p) { slot.innerHTML = '<p class="err">找不到这个文件。</p>'; return; }
+    slot.innerHTML = '<p class="hint">正在打开…</p>';
+    let blob = null;
+    try { blob = await fileGet(p.fid); } catch (e) {}
+    if (key !== vwKey || !document.body.contains(slot)) return;   // 已经离开这一页
+    if (!blob) { slot.innerHTML = '<p class="err">这台设备上找不到这个文件了（可能浏览器清理过数据），请删掉这份资料后重新添加。</p>'; return; }
+    if (vwUrl) URL.revokeObjectURL(vwUrl);
+    vwUrl = URL.createObjectURL(blob);
+    const speed = '<div class="speed" role="group" aria-label="播放速度">' + [0.75, 1, 1.25, 1.5].map(x => '<button class="btn' + (x === vwRate ? ' on' : '') + '" data-act="rate" data-r="' + x + '">' + x + '×</button>').join('') +
+      '<button class="btn" data-act="seek" data-s="-5">后退 5 秒</button><button class="btn" data-act="seek" data-s="5">前进 5 秒</button></div>';
+    if (it.kind === 'pdf') slot.innerHTML = '<iframe class="frame pdf" src="' + vwUrl + '" title="' + esc(p.name) + '"></iframe><p class="foot"><a class="link" href="' + vwUrl + '" target="_blank" rel="noopener">在新页面打开</a>' + (MOBILE ? '：手机和平板上翻页更方便' : '') + '</p>';
+    else if (it.kind === 'audio') slot.innerHTML = '<div class="card player"><p class="sub" style="margin-bottom:8px">' + esc(p.name) + '</p><audio id="media" controls preload="metadata" src="' + vwUrl + '"></audio>' + speed + '</div>';
+    else if (it.kind === 'video') slot.innerHTML = '<video id="media" class="frame" controls playsinline preload="metadata" src="' + vwUrl + '"></video>' + speed;
+    else if (it.kind === 'image') slot.innerHTML = '<img class="frame" alt="' + esc(p.name) + '" src="' + vwUrl + '">';
+    else slot.innerHTML = '<p class="sub">这种文件不能在网页里直接打开。</p><p class="foot"><a class="btn" href="' + vwUrl + '" download="' + esc(p.name) + '">保存到本机</a></p>';
+    const m = document.getElementById('media');
+    if (m) m.playbackRate = vwRate;
   }
 
   /* ---------- 小工具 ---------- */
@@ -860,8 +1458,8 @@ function normalize(s) {
   }
   function clampDate(d) { const c = state.cfg; return d < c.start ? c.start : d > c.exam ? c.exam : d; }
   function parseHash() {
-    const p = location.hash.replace(/^#/, '').split('/');
-    return { view: VIEWS[p[0]] ? p[0] : 'today', date: isDate(p[1]) ? p[1] : null };
+    const p = location.hash.replace(/^#/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+    return { view: VIEWS[p[0]] ? p[0] : 'today', date: isDate(p[1]) ? p[1] : null, arg: p[1] || '', arg2: p[2] || '' };
   }
   function forgotten() {   // 最近两周里任务全勾了、但忘了点打卡的日子
     for (let i = 1, d = addD(today, -1); i <= 14 && d >= state.cfg.start; i++, d = addD(d, -1)) {
@@ -873,23 +1471,40 @@ function normalize(s) {
 
   /* ---------- 渲染 ---------- */
   function render() {
-    const active = document.activeElement && document.activeElement.id;
+    const ae = document.activeElement, active = ae && ae.id;
+    let selRange = null;
+    try { if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT') && typeof ae.selectionStart === 'number') selRange = [ae.selectionStart, ae.selectionEnd]; } catch (e) {}
     const th = state.cfg.theme;
     if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
     else document.documentElement.removeAttribute('data-theme');
     const tc = document.querySelector('meta[name="theme-color"]');   // 手机浏览器顶栏颜色跟着主题走
     if (tc) tc.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#ffffff');
     document.querySelectorAll('.tabs a').forEach(a => {
-      const on = a.dataset.view === route.view;
+      const on = a.dataset.view === (route.view === 'plan' || route.view === 'view' ? 'library' : route.view);
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    const whoEl = document.getElementById('who');
+    if (whoEl) { whoEl.hidden = profiles.list.length < 2; whoEl.textContent = nameOf(pid); whoEl.title = '当前使用者：' + nameOf(pid); }
+    if (route.view === 'view') {
+      const key = route.arg + '/' + route.arg2;
+      if (key === vwKey && document.getElementById('vw-slot')) return;   // 正在看或听：不重画，免得打断播放
+      vwKey = key;
+    } else if (vwKey) {
+      vwKey = '';
+      if (vwUrl) { URL.revokeObjectURL(vwUrl); vwUrl = ''; }
+    }
     let h = '';
     if (SIM) h += '<div class="banner sim">预览模式：假设今天是 ' + cn(SIM) + '，这里的操作不会保存。<a class="link" href="' + esc(location.pathname) + '">退出预览</a></div>';
     else if (!storageOk) h += '<div class="banner sim">⚠ 这个浏览器现在无法保存数据，关闭页面后打卡记录会丢失。请关闭无痕模式，或换一个浏览器打开。</div>';
     h += VIEWS[route.view]();
     view.innerHTML = h;
-    if (active) { const el = document.getElementById(active); if (el) el.focus({ preventScroll: true }); }
+    if (active) {
+      const el = document.getElementById(active);
+      if (el) { el.focus({ preventScroll: true }); if (selRange && el.setSelectionRange) try { el.setSelectionRange(selRange[0], selRange[1]); } catch (e) {} }
+    }
+    if (route.view === 'view') mountViewer();
+    else if (route.view === 'library') libUsage();
   }
 
   function hero(date, st) {
@@ -924,8 +1539,9 @@ function normalize(s) {
       return '<li><label class="task' + (on ? ' on' : '') + (lock ? ' lock' : '') + '" for="' + id + '">' +
         '<input type="checkbox" id="' + id + '" data-chg="task" data-date="' + date + '" data-id="' + esc(t.id) + '"' + (on ? ' checked' : '') + (lock ? ' disabled' : '') + '>' +
         '<span class="box" aria-hidden="true"></span><span class="tb"><span class="tm"><span class="chip">' + esc(CAT[t.cat] || '任务') + '</span><span>' + t.min + ' 分钟</span></span>' +
-        '<span class="tt">' + esc(t.title) + '</span>' + (t.detail ? '<span class="td">' + esc(t.detail) + '</span>' : '') + '</span></label></li>';
+        '<span class="tt">' + esc(t.title) + '</span>' + (t.detail ? '<span class="td">' + esc(t.detail) + '</span>' : '') + '</span></label>' + resRow(t, date) + '</li>';
     }).join('') + '</ul>';
+    if (date === today && !SIM && !lib.items.length && day.tasks.some(t => (t.res || []).some(x => x.k !== 'momo'))) h += '<p class="hint">把电子书、音频和视频放进<a class="link" href="#library">「资料」</a>，任务下面就会出现直接打开它们的按钮。</p>';
     if (!lock) {
       if (day.checked) {
         h += '<div class="checked card"><div class="ck-badge" aria-hidden="true">✓</div><div><b>' + (day.late ? '已补卡' : '已打卡') + '</b><div class="sub">' + esc(stamp(day.at)) + '</div></div>' +
@@ -1074,7 +1690,7 @@ function normalize(s) {
   /* ---------- 计划 ---------- */
   function viewPlan() {
     const cfg = state.cfg, cur = phaseOf(today, cfg);
-    let h = '<h1 class="page">学习计划</h1><p class="sub" style="margin:-8px 0 16px">每天 4 小时，周日到周五学习，周六休息。缺卡或请假时，带课次的内容会自动顺延。</p>';
+    let h = seg('plan') + '<p class="sub" style="margin:0 0 16px">每天 4 小时，周日到周五学习，周六休息。缺卡或请假时，带课次的内容会自动顺延。</p>';
     for (let n = 1; n <= 4; n++) {
       const p = PHASES[n];
       h += '<section class="card phase"><h3>阶段 ' + n + ' · ' + p.name + (n === cur ? '<span class="chip cur">当前阶段</span>' : '') + '</h3>' +
@@ -1087,15 +1703,14 @@ function normalize(s) {
         const stt = d ? ST_LABEL[statusOf(dayLite(d, state), today)] : '—';
         return '<tr><td>' + (d ? '<a class="link" href="#calendar/' + d + '">' + cn(d) + '</a>' : '—') + '</td><td>' + c.what + '</td><td>' + c.target + '</td><td>' + stt + '</td></tr>';
       }).join('') + '</tbody></table></div><p class="hint">检查点没达标，就在「设置」里把下一阶段的开始日期往后推 2–4 周，先把当前阶段补完。</p>';
-    h += '<h2 class="sec">资料清单</h2>' + RES.map(g =>
-      '<details class="card"><summary>' + g.g + '</summary><div class="tbl-wrap"><table class="tbl wrap"><tbody>' +
-      g.items.map(i => '<tr><td>' + i[0] + '</td><td>' + i[1] + '</td><td>' + i[2] + '</td></tr>').join('') + '</tbody></table></div></details>').join('');
+    h += '<p class="hint" style="margin-top:20px">要用到的书、App 和网站，以及你放进来的电子书、音频和视频，都在<a class="link" href="#library">「资料」</a>里。</p>';
     return h;
   }
 
   /* ---------- 设置 ---------- */
   function viewSettings() {
     const c = state.cfg, nRec = Object.keys(state.days).length;
+    const many = profiles.list.length > 1, whose = many ? '「' + esc(nameOf(pid)) + '」的' : '';
     let h = '<h1 class="page">设置</h1><h2 class="sec" style="margin-top:0">计划日期</h2><form class="card form" id="cfg-form" novalidate>' +
       '<label>开始日期<input type="date" id="cfg-start" value="' + c.start + '"></label>' +
       '<label>阶段 2 开始<input type="date" id="cfg-p2" value="' + c.p2 + '"></label>' +
@@ -1106,7 +1721,23 @@ function normalize(s) {
       (cfgError ? '<p class="err full" role="alert">⚠ ' + esc(cfgError) + '</p>' : '') + '</form>';
     h += '<h2 class="sec">外观</h2><div class="card form"><label>主题<select id="cfg-theme" data-chg="theme">' +
       [['auto', '跟随系统'], ['light', '浅色'], ['dark', '深色']].map(o => '<option value="' + o[0] + '"' + (c.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>';
-    h += '<h2 class="sec">备份</h2><div class="card form"><p class="sub full">打卡记录只保存在这台设备的这个浏览器里，清除浏览器数据或换设备都会丢失。建议每两周导出一次备份文件。' +
+    const mo = SIM ? null : mmLoad();
+    h += '<h2 class="sec" id="mm-sec">绑定墨墨背单词</h2><div class="card form">';
+    if (SIM) h += '<p class="sub full">预览模式下不能绑定。</p>';
+    else if (mo) {
+      const p = mo.last;
+      h += '<p class="sub full">已绑定' + (many ? '（只对' + whose.slice(0, -1) + '）' : '') + '。' + (p ? '最近一次同步：' + esc(stamp(new Date(p.t).toISOString())) + '，' + (p.date === today ? '今天' : md(p.date)) + '背了 ' + p.finished + ' / ' + p.total + ' 词，学习 ' + Math.round(p.ms / 60000) + ' 分钟。' : '') + '</p>' +
+        '<label class="full chk"><input type="checkbox" data-chg="mmAuto"' + (mo.auto !== false ? ' checked' : '') + '>墨墨当天的单词全部背完，就自动勾上阶段 1、2 学习日的「背单词」任务</label>' +
+        '<div class="act"><button class="btn" data-act="mmRefresh"' + (mmBusy ? ' disabled' : '') + '>' + (mmBusy ? '正在同步…' : '立即同步') + '</button><button class="btn danger" data-act="mmUnbind">解除绑定</button></div>';
+    } else {
+      h += '<p class="sub full">绑定后，「今日」里背单词任务下面会显示墨墨当天背了多少词、学了多久，背完还能自动打勾。凭证只存在这台设备的这个浏览器里，不会导出到备份，也不会给学伴看。</p>' +
+        '<ol class="plain sub full"><li>打开墨墨背单词 App：我的 → 更多设置 → 实验功能 → 开放 API，复制凭证（token）。</li><li>在墨墨里打开自动同步，这里才读得到当天的进度。</li><li>把凭证粘贴到下面，点「绑定」。</li></ol>' +
+        '<form class="full inline-form" id="mm-form" novalidate><input type="password" id="mm-token" autocomplete="off" spellcheck="false" placeholder="粘贴墨墨开放 API 凭证" aria-label="墨墨开放 API 凭证" value="' + esc(mmDraft) + '">' +
+        '<button class="btn primary" type="submit"' + (mmBusy ? ' disabled' : '') + '>' + (mmBusy ? '正在验证…' : '绑定') + '</button></form>';
+    }
+    if (mmErr) h += '<p class="err full" role="alert">⚠ ' + esc(mmErr) + '</p>';
+    h += '</div>';
+    h += '<h2 class="sec">备份</h2><div class="card form"><p class="sub full">' + whose + '打卡记录只保存在这台设备的这个浏览器里，清除浏览器数据或换设备都会丢失。建议每两周导出一次备份文件。' +
       (state.lastBackup ? '上次备份：' + esc(stamp(state.lastBackup)) + '。' : '还没有备份过。') + '当前共有 ' + nRec + ' 天记录。</p>' +
       '<div class="act"><button class="btn" type="button" id="exp-btn" data-act="export">导出备份</button><button class="btn" type="button" id="imp-btn" data-act="importPick">导入备份</button>' +
       '<input type="file" id="imp" accept=".json,application/json" data-chg="import" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></div>';
@@ -1115,7 +1746,7 @@ function normalize(s) {
         '<div class="act" style="margin-top:8px"><button class="btn primary" data-act="importOk">确认导入</button><button class="btn" data-act="importCancel">取消</button></div></div>';
     }
     h += '</div>';
-    h += '<h2 class="sec">清空数据</h2><div class="card form"><p class="sub full">删除全部打卡记录、成绩和设置，恢复到初始状态，不能撤销。</p>' +
+    h += '<h2 class="sec">清空数据</h2><div class="card form"><p class="sub full">删除' + whose + '全部打卡记录、成绩和设置，恢复到初始状态，不能撤销。' + (many ? '其他使用者的记录不受影响。' : '') + '</p>' +
       '<div class="act"><button class="btn danger" id="reset-btn" data-act="reset">' + (resetArmed ? '再点一次确认清空' : '清空全部数据') + '</button></div></div>';
     return h;
   }
@@ -1164,7 +1795,7 @@ function normalize(s) {
     render();
   }
   function exportData() {
-    const name = '雅思打卡备份-' + localToday() + '.json';
+    const name = '雅思打卡备份-' + (profiles.list.length > 1 ? nameOf(pid).replace(/[\\/:*?"<>|]/g, '_') + '-' : '') + localToday() + '.json';
     const at = new Date().toISOString();
     const json = JSON.stringify(Object.assign({}, state, { lastBackup: at }), null, 1);
     const done = msg => { state.lastBackup = at; save(); render(); toast(msg); };
@@ -1221,6 +1852,26 @@ function normalize(s) {
     else if (act === 'export') exportData();
     else if (act === 'importOk') { if (pendingImport) { state = pendingImport; pendingImport = null; calMonth = null; save(); render(); toast('备份已导入'); } }
     else if (act === 'importCancel') { pendingImport = null; render(); }
+    else if (act === 'switchProfile') switchProfile(el.dataset.id);
+    else if (act === 'renStart') { renaming = true; renError = ''; render(); const i = document.getElementById('ren-name'); if (i) { i.focus(); i.select(); } }
+    else if (act === 'renCancel') { renaming = false; renError = ''; render(); }
+    else if (act === 'delProfile') { if (delArmed === 'profile') { delArmed = ''; deleteProfile(); } else armDel('profile'); }
+    else if (act === 'mmRefresh') mmRefresh(true);
+    else if (act === 'mmUnbind') { mmStore(null); mmErr = ''; render(); toast('已解除绑定，凭证已从这台设备上删掉'); }
+    else if (act === 'libPick') { libPickBook = el.dataset.book; const f = document.getElementById('lib-file'); if (f) { f.value = ''; f.click(); } }
+    else if (act === 'biliOpen') { biliFor = el.dataset.book; biliErr = ''; render(); const i = document.getElementById('bili-url'); if (i) i.focus(); }
+    else if (act === 'biliCancel') { biliFor = ''; biliErr = ''; render(); }
+    else if (act === 'libEdit') { libEdit = libEdit === el.dataset.id ? '' : el.dataset.id; delArmed = ''; render(); }
+    else if (act === 'libDel') { if (delArmed === el.dataset.id) delItem(el.dataset.id); else armDel(el.dataset.id); }
+    else if (act === 'back') { if (vwIn) history.back(); else location.replace('#library'); }
+    else if (act === 'part') { const it = curItem(); if (it && +el.dataset.to >= 1) location.replace('#view/' + it.id + '/' + el.dataset.to); }   // 换文件不进历史记录，「返回」直接回到来的地方
+    else if (act === 'rate') {
+      vwRate = +el.dataset.r;
+      const m = document.getElementById('media');
+      if (m) m.playbackRate = vwRate;
+      document.querySelectorAll('.speed [data-act="rate"]').forEach(b => b.classList.toggle('on', +b.dataset.r === vwRate));
+    }
+    else if (act === 'seek') { const m = document.getElementById('media'); if (m) m.currentTime = Math.max(0, m.currentTime + (+el.dataset.s)); }
     else if (act === 'reset') {
       clearTimeout(resetTimer);
       if (!resetArmed) { resetArmed = true; resetTimer = setTimeout(() => { resetArmed = false; if (route.view === 'settings') render(); }, 5000); render(); }
@@ -1233,6 +1884,18 @@ function normalize(s) {
     else if (k === 'prep') { if (t.checked) state.prep[t.dataset.id] = true; else delete state.prep[t.dataset.id]; save(); render(); }
     else if (k === 'theme') { state.cfg.theme = t.value; save(); render(); }
     else if (k === 'import') readImport(t.files && t.files[0]);
+    else if (k === 'libFiles') { const book = libPickBook || 'other'; libPickBook = ''; addFiles(book, Array.from(t.files || [])); }
+    else if (k === 'partSel') { const it = curItem(); if (it) location.replace('#view/' + it.id + '/' + t.value); }
+    else if (k === 'mmAuto') { const o = mmLoad(); if (o) { o.auto = t.checked; if (!t.checked) delete o.ticked; mmStore(o); } }
+    else if (k && k.indexOf('lib') === 0) {
+      const it = lib.items.find(x => x.id === t.dataset.id);
+      if (!it) return;
+      if (k === 'libTitle') { const v = t.value.trim().slice(0, 60); if (v) it.title = v; }
+      else if (k === 'libVol') it.vol = +t.value || 0;
+      else if (k === 'libMap') it.map = t.checked;
+      else if (k === 'libStart') { const v = parseInt(t.value, 10); if (v >= 1 && v <= 999) it.start = v; }
+      saveLib(); render();
+    }
   });
   document.addEventListener('input', e => {
     const t = e.target;
@@ -1246,26 +1909,52 @@ function normalize(s) {
     e.preventDefault();
     if (e.target.id === 'score-form') addScore();
     else if (e.target.id === 'cfg-form') saveCfg();
+    else if (e.target.id === 'add-form') { profError = addProfile(document.getElementById('add-name').value); if (profError) render(); }
+    else if (e.target.id === 'ren-form') { renError = renameProfile(document.getElementById('ren-name').value); if (!renError) { renaming = false; toast('名字改好了'); } render(); }
+    else if (e.target.id === 'bili-form') {
+      biliErr = addBili(e.target.dataset.book, document.getElementById('bili-url').value, document.getElementById('bili-title').value);
+      if (!biliErr) { biliFor = ''; toast('已添加视频'); }
+      render();
+    }
+    else if (e.target.id === 'mm-form') mmBind(document.getElementById('mm-token').value);
   });
   window.addEventListener('hashchange', () => {
     const prev = route;
     route = parseHash();
     if (route.view === 'calendar' && route.date) calMonth = route.date.slice(0, 7);
-    if (route.view !== 'settings') { pendingImport = null; resetArmed = false; cfgError = ''; }
+    if (route.view !== 'settings') { pendingImport = null; resetArmed = false; cfgError = ''; mmErr = ''; mmDraft = ''; }
     if (route.view !== 'stats') scoreError = '';
+    if (route.view !== 'buddy') { renaming = false; renError = ''; profError = ''; }
+    if (route.view !== 'library') { biliFor = ''; biliErr = ''; libEdit = ''; }
+    if (prev.view !== route.view) delArmed = '';
+    vwIn = route.view === 'view' && (prev.view !== 'view' || vwIn);
     render();
-    if (prev.view !== route.view) window.scrollTo(0, 0);
+    if (route.view === 'today') mmRefresh(false);
+    const target = route.view === 'library' && route.arg ? document.getElementById('bk-' + route.arg) : route.view === 'settings' && route.arg === 'momo' ? document.getElementById('mm-sec') : null;
+    if (target) target.scrollIntoView({ block: 'start' });
+    else if (prev.view !== route.view) window.scrollTo(0, 0);
     else if (route.view === 'calendar' && window.matchMedia('(max-width: 859px)').matches) {
       const p = document.getElementById('day-panel');
       if (p) p.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
   });
   window.addEventListener('storage', e => {   // 另一个标签页改了数据：跟着更新，避免互相覆盖
-    if (SIM || e.key !== STORE_KEY) return;
-    state = load();
-    render();
+    if (SIM || !e.key) return;
+    if (e.key === keyOf(pid)) { state = load(); render(); }
+    else if (e.key === PROFILES_KEY) {
+      const keep = pid;
+      profiles = loadProfiles();
+      if (profiles.list.some(p => p.id === keep)) pid = keep; else { pid = profiles.active; state = load(); }
+      render();
+    }
+    else if (e.key === LIB_KEY) { lib = loadLib(); render(); }
+    else if (e.key.indexOf(STORE_KEY) === 0 && route.view === 'buddy') render();   // 同一台设备上别人的进度变了
   });
-  function tick() { const t = SIM || localToday(); if (t !== today) { today = t; render(); } }
+  function tick() {
+    const t = SIM || localToday();
+    if (t !== today) { today = t; render(); }
+    if (!document.hidden && route.view === 'today') mmRefresh(false);
+  }
   setInterval(tick, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   if (window.matchMedia) {
@@ -1283,6 +1972,7 @@ function normalize(s) {
   }
 
   render();
+  mmRefresh(false);
 })();
 </script>
 </body>
