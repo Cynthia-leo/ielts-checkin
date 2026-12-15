@@ -196,12 +196,9 @@ details.card .tbl-wrap{margin:0 0 10px}
 .seg a{padding:6px 16px;border-radius:9px;color:var(--ink2);text-decoration:none;font-size:15px}
 .seg a.on{background:var(--accent-wash);color:var(--accent-ink);font-weight:600}
 
-/* 任务下面的资料按钮和墨墨进度 */
+/* 任务下面的资料按钮 */
 .res{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:0 16px 12px 56px;margin-top:-6px}
 .rb{display:inline-flex;align-items:center;font-size:13px;line-height:1.35;color:var(--accent-ink);background:var(--accent-wash);border:1px solid var(--accent-track);border-radius:999px;padding:3px 10px;text-decoration:none}
-.rb.muted{color:var(--ink2);background:transparent;border-color:var(--line2)}
-.mm{font-size:13px;color:var(--ink2)}
-.res .link{font-size:13px}
 
 /* 学伴 */
 .mk-todo{border:1.5px solid var(--line2)}
@@ -382,7 +379,7 @@ const TPL = {
   },
   study1() {
     return [
-      T('vocab', 'vocab', 60, '背单词：30 个新词 + 当日复习', '用墨墨背单词，词书按 高中 → 四级 的顺序；先清完待复习，再学新词。', [R('momo', { auto: 1 })]),
+      T('vocab', 'vocab', 60, '背单词：30 个新词 + 当日复习', '用墨墨背单词，词书按 高中 → 四级 的顺序；先清完待复习，再学新词。', [R('momo')]),
       M('grammar', 'grammar', 60, 'p1.grammar', i => i < 58
         ? { title: '语法：《剑桥初级英语语法》第 ' + (2 * i + 1) + (2 * i + 2 <= 115 ? '–' + (2 * i + 2) : '') + ' 单元', detail: '左页看讲解，右页做练习，对完答案把错题标出来。单元编号以你手里的版本为准。', res: [R('egu', { n: 2 * i + 1 })] }
         : { title: '语法二刷：重做标记过的错题', detail: '红皮书已学完。重做错题，再做书后的 Additional Exercises。', res: [R('egu')] }),
@@ -414,7 +411,7 @@ const TPL = {
   },
   study2() {
     return [
-      T('vocab', 'vocab', 30, '背单词：20 个新词 + 当日复习', '词书换成雅思核心词（绿宝书乱序版）。', [R('momo', { auto: 1 }), R('ielts-words')]),
+      T('vocab', 'vocab', 30, '背单词：20 个新词 + 当日复习', '词书换成雅思核心词（绿宝书乱序版）。', [R('momo'), R('ielts-words')]),
       T('listen', 'listen', 60, '听力：语料库听写 30 分钟 + BBC 精听 30 分钟', '王陆《语料库》按第 3 → 4 → 5 → 11 章的顺序接着上次往下听写，全部过完后从头二刷。BBC 6 Minute English 一期：盲听 → 逐句听写 → 对文本 → 跟读。', [R('wanglu'), R('bbc')]),
       M('read', 'read', 60, 'p2.read', i => {
         if (i < 60) return { title: '精读：《新概念英语 3》第 ' + (i + 1) + ' 课', detail: '逐句分析长难句，整理生词和词组；读熟，能复述大意。', res: [R('nce3', { n: i + 1 })] };
@@ -822,7 +819,7 @@ function overallBand(l, r, w, s) {
 /* ================= 资料清单（「资料」页按它分组，任务里的 res 指向这里的编号） ================= */
 const BOOK_GROUPS = ['词汇', '语法', '发音和听力', '精读', '雅思真题', '阅读、写作、口语'];
 const BOOKS = [
-  { k: 'momo', g: '词汇', name: '墨墨背单词', type: 'App', note: '按遗忘曲线安排复习，全程使用。可以在「设置」里绑定，自动同步每天的背词进度。' },
+  { k: 'momo', g: '词汇', name: '墨墨背单词', type: 'App', note: '按遗忘曲线安排复习，全程使用。' },
   { k: 'eudic', g: '词汇', name: '欧路词典', type: 'App', note: '查词和生词本' },
   { k: 'ielts-words', g: '词汇', name: '《雅思词汇词根+联想记忆法（乱序版）》', type: '书', note: '阶段 2 起配合 App 用', q: '雅思词汇 乱序版' },
   { k: 'egu', g: '语法', name: '《剑桥初级英语语法》（红皮）', type: '书', note: '阶段 1，每天 2 个单元', q: '剑桥初级英语语法', unit: '单元' },
@@ -852,7 +849,6 @@ function cleanRes(a) {
     const o = { k: x.k.slice(0, 40) };
     if (Number.isInteger(x.n) && x.n > 0) o.n = x.n;
     if (Number.isInteger(x.vol) && x.vol > 0) o.vol = x.vol;
-    if (x.auto) o.auto = 1;
     out.push(o);
   }
   return out.length ? out : null;
@@ -872,32 +868,6 @@ function parseBili(text) {   // 从 B 站链接或 BV 号里取出视频编号�
   return { bvid: m[1], p: p ? Math.max(1, +p[1]) : 1 };
 }
 function biliSrc(bvid, p) { return 'https://player.bilibili.com/player.html?isOutside=true&bvid=' + bvid + '&p=' + (p || 1) + '&autoplay=0&danmaku=0&high_quality=1'; }
-function mmParse(j) {   // 墨墨「获取今日学习进度」的返回 → { finished, total, ms }，看不懂返回 null
-  const p = j && typeof j === 'object' ? ((j.data && j.data.progress) || j.progress) : null;
-  if (!p || typeof p !== 'object') return null;
-  const f = Number(p.finished), t = Number(p.total), ms = Number(p.study_time);
-  if (!Number.isFinite(f) || !Number.isFinite(t) || f < 0 || t < 0) return null;
-  return { finished: Math.floor(f), total: Math.floor(t), ms: Number.isFinite(ms) && ms > 0 ? Math.round(ms) : 0 };
-}
-const MM_TOKEN_URL = 'https://open.maimemo.com/open/api/v1/tokens/openapi';   // 墨墨开放平台的网页取凭证入口（App 里找不到「开放 API」时用）
-function mmToken(s) {   // 从粘贴的内容里取出墨墨凭证：去掉 Bearer；整段 JSON 或夹着说明文字时，只挑凭证本身
-  s = String(s == null ? '' : s).trim();
-  if (/^[\[{]/.test(s)) {
-    const walk = (o, depth) => {
-      if (!o || typeof o !== 'object' || depth > 5) return '';
-      for (const k of ['token', 'access_token', 'accessToken', 'openapi_token', 'value']) if (typeof o[k] === 'string' && o[k].trim()) return o[k].trim();
-      for (const v of Object.values(o)) { const r = walk(v, depth + 1); if (r) return r; }
-      return '';
-    };
-    try { const r = walk(JSON.parse(s), 0); if (r) s = r; } catch (e) {}
-  }
-  s = s.replace(/^Bearer\s+/i, '').trim();
-  if (/[^\x21-\x7e]/.test(s)) {   // 还有空格或中文：取最长的一段像凭证的字符
-    const m = s.match(/[A-Za-z0-9._~+\/=-]{16,}/g);
-    if (m) s = m.sort((a, b) => b.length - a.length)[0];
-  }
-  return s.replace(/^["']+|["']+$/g, '');
-}
 
 /* ================= 学伴：给别人看的进度摘要（不含备注） ================= */
 const ST_CODE = { done: 'd', partial: 'p', missed: 'x', rest: 'r', leave: 'l', exam: 'e', future: 'f', todo: 't', none: 'n' };
@@ -972,7 +942,6 @@ function normalize(s) {
   const LIB_KEY = 'ielts-checkin-lib';             // 资料清单（文件本身存在 IndexedDB）
   const KIND = { pdf: ['PDF', 'PDF'], audio: ['音', '音频'], video: ['视', '视频'], image: ['图', '图片'], other: ['文', '文件'], bili: ['B', 'B 站视频'] };   // 资料种类：图标字、名称（启动时读资料清单就要用，必须放在前面）
   const keyOf = id => (id === 'main' ? STORE_KEY : STORE_KEY + ':' + id);   // 第一个使用者沿用原来的键名，旧数据不用搬
-  const mmKeyOf = id => 'ielts-checkin-mm:' + id;  // 墨墨凭证单独存放，不进备份
   const ONLINE_SITE = /^https?:$/.test(location.protocol);   // 作为网站打开（而不是双击本地文件）
   const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const MOBILE = IOS || /Android/i.test(navigator.userAgent);
@@ -1006,6 +975,9 @@ function normalize(s) {
 
   let storageOk = true;
   try { localStorage.setItem(STORE_KEY + '-probe', '1'); localStorage.removeItem(STORE_KEY + '-probe'); } catch (e) { storageOk = false; }
+  if (!SIM) try {   // 墨墨绑定已取消（墨墨的接口不让网页读取它的回复）：清掉以前可能留下的墨墨凭证
+    for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('ielts-checkin-mm:') === 0) localStorage.removeItem(k); }
+  } catch (e) {}
   let profiles = loadProfiles();
   let pid = profiles.active;
   let state = load();
@@ -1015,8 +987,8 @@ function normalize(s) {
   let calMonth = route.date ? route.date.slice(0, 7) : null;
   let pendingImport = null;
   let resetArmed = false, resetTimer = 0, toastTimer = 0, delTimer = 0;
-  let cfgError = '', scoreError = '', profError = '', renError = '', biliErr = '', mmErr = '', mmDraft = '';
-  let renaming = false, delArmed = '', libEdit = '', biliFor = '', libPickBook = '', mmBusy = false;
+  let cfgError = '', scoreError = '', profError = '', renError = '', biliErr = '';
+  let renaming = false, delArmed = '', libEdit = '', biliFor = '', libPickBook = '';
   let vwKey = '', vwUrl = '', vwRate = 1, vwIn = false;   // vwIn：是从网页里别的页面点进阅读页的（「返回」可以用浏览器后退）
 
   /* ---------- 存取 ---------- */
@@ -1043,20 +1015,18 @@ function normalize(s) {
   function saveProfiles() { if (!SIM) try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); } catch (e) {} }
   function nameOf(id) { const p = profiles.list.find(x => x.id === id); return p ? p.name : ''; }
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3); }
-  function typing() { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search|url|password|number|email|tel)$/.test(a.type))); }
   function armDel(id) {   // 删除要点两次：第一次只是变成「再点一次确认」，5 秒后恢复
     delArmed = id;
     clearTimeout(delTimer);
     delTimer = setTimeout(() => { delArmed = ''; render(); }, 5000);
     render();
   }
-  function afterSwitch() { calMonth = null; pendingImport = null; resetArmed = false; cfgError = ''; scoreError = ''; renaming = false; renError = ''; delArmed = ''; mmErr = ''; mmDraft = ''; }
+  function afterSwitch() { calMonth = null; pendingImport = null; resetArmed = false; cfgError = ''; scoreError = ''; renaming = false; renError = ''; delArmed = ''; }
   function switchProfile(id) {
     if (SIM || id === pid || !profiles.list.some(p => p.id === id)) return;
     pid = id; profiles.active = id; saveProfiles();
     state = load(); afterSwitch();
     render(); toast('现在是「' + nameOf(id) + '」的进度');
-    mmRefresh(false);
   }
   function addProfile(name) {
     name = String(name || '').trim().slice(0, 20);
@@ -1080,78 +1050,11 @@ function normalize(s) {
   function deleteProfile() {
     if (SIM || profiles.list.length < 2) return;
     const name = nameOf(pid);
-    try { localStorage.removeItem(keyOf(pid)); localStorage.removeItem(mmKeyOf(pid)); } catch (e) {}
+    try { localStorage.removeItem(keyOf(pid)); } catch (e) {}
     profiles.list = profiles.list.filter(p => p.id !== pid);
     pid = profiles.list[0].id; profiles.active = pid; saveProfiles();
     state = load(); afterSwitch();
     render(); toast('已删除「' + name + '」的全部记录');
-  }
-
-  /* ---------- 墨墨背单词：读当天的背词进度（凭证只存本机，不进备份，也不给学伴看） ---------- */
-  const MM_URL = 'https://open.maimemo.com/open/api/v1/memo/study/get_study_progress';
-  function mmLoad(id) {
-    try { const o = JSON.parse(localStorage.getItem(mmKeyOf(id || pid)) || 'null'); return o && typeof o.token === 'string' && o.token ? o : null; } catch (e) { return null; }
-  }
-  function mmStore(o) { if (SIM) return; try { if (o) localStorage.setItem(mmKeyOf(pid), JSON.stringify(o)); else localStorage.removeItem(mmKeyOf(pid)); } catch (e) {} }
-  function mmToday(id) { const o = mmLoad(id); return o && o.last && o.last.date === today ? o.last : null; }
-  async function mmCall(token) {
-    try {
-      const res = await fetch(MM_URL, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}', cache: 'no-store' });
-      let j = null;
-      try { j = await res.json(); } catch (e) {}
-      if (res.status === 401 || res.status === 403) return { err: '凭证无效或已经失效，请在墨墨里重新复制一次' };
-      const msg = j && Array.isArray(j.errors) && j.errors[0] && j.errors[0].msg ? '：' + String(j.errors[0].msg).slice(0, 80) : '';
-      if (!res.ok) return { err: '墨墨暂时没有响应（' + res.status + '）' + msg };
-      const p = mmParse(j);
-      return p ? { p } : { err: '墨墨返回的数据看不懂，可能是接口调整了' + msg };
-    } catch (e) { return { err: '连不上墨墨，检查一下网络再试' }; }
-  }
-  async function mmRefresh(force) {
-    if (SIM || mmBusy) return;
-    const o = mmLoad();
-    if (!o || (!force && o.last && o.last.date === today && Date.now() - (o.last.t || 0) < 120000)) return;
-    const who = pid;
-    mmBusy = true;
-    if (force) render();
-    const res = await mmCall(o.token);
-    mmBusy = false;
-    if (who !== pid) return;   // 中途切换了使用者
-    mmErr = res.err || '';
-    if (res.p) {
-      const cur = mmLoad();
-      if (cur && cur.token === o.token) { cur.last = Object.assign({ date: today, t: Date.now() }, res.p); mmStore(cur); }
-      mmAuto();
-    }
-    if ((force || !typing()) && ['today', 'calendar', 'settings', 'buddy'].indexOf(route.view) >= 0) render();
-  }
-  async function mmBind(token) {
-    token = mmToken(token);
-    mmDraft = token;
-    if (!token) { mmErr = '先把凭证粘贴进来'; render(); return; }
-    if (/[^\x21-\x7e]/.test(token) || token.length < 8) { mmErr = '没认出凭证，请只复制凭证那一串字母和数字'; render(); return; }
-    if (mmBusy) return;
-    mmBusy = true; mmErr = ''; render();
-    const who = pid, res = await mmCall(token);
-    mmBusy = false;
-    if (who !== pid) return;
-    if (res.err) { mmErr = res.err; render(); return; }
-    mmStore({ token, auto: true, last: Object.assign({ date: today, t: Date.now() }, res.p) });
-    mmErr = ''; mmDraft = '';
-    render(); toast('墨墨已绑定：今天 ' + res.p.finished + ' / ' + res.p.total + ' 词');
-    mmAuto();
-  }
-  function mmAuto() {   // 墨墨当天的词背完了：自动勾上标了 auto 的背单词任务（每天只自动勾一次，手动取消后不再勾）
-    const o = mmLoad(), p = o && o.last;
-    if (!o || o.auto === false || !p || p.date !== today || o.ticked === today || !(p.total > 0) || p.finished < p.total || new Date().getHours() < 4 || typing()) return;
-    const day = resolveDay(today, state, today);
-    if (!day.count || day.leave || day.checked) return;
-    const names = [];
-    for (const t of day.tasks) {
-      if (!day.done[t.id] && (t.res || []).some(x => x.k === 'momo' && x.auto) && setTask(state, today, t.id, true, today)) names.push(t.title.split('：')[0]);
-    }
-    o.ticked = today;
-    mmStore(o);
-    if (names.length) { save(); render(); toast('墨墨今天的单词背完了，已自动勾上「' + names.join('、') + '」'); }
   }
 
   /* ---------- 资料：本机文件存在 IndexedDB，B 站视频只存链接 ---------- */
@@ -1253,13 +1156,6 @@ function normalize(s) {
   function resRow(t, date) {
     const out = [];
     for (const x of t.res || []) {
-      if (x.k === 'momo') {
-        if (SIM || date !== today || out.some(s => s.indexOf('data-act="mmRefresh"') >= 0 || s.indexOf('#settings/momo') >= 0)) continue;
-        if (!mmLoad()) { out.push('<a class="rb muted" href="#settings/momo">绑定墨墨，自动同步背词进度</a>'); continue; }
-        const p = mmToday();
-        out.push('<span class="mm">' + (p ? '墨墨今日 ' + p.finished + ' / ' + p.total + ' 词 · 学习 ' + Math.round(p.ms / 60000) + ' 分钟' : mmBusy ? '正在读取墨墨进度…' : '还没读到墨墨今天的进度') + '</span><button class="link" data-act="mmRefresh">刷新</button>');
-        continue;
-      }
       const unit = BOOK[x.k] && BOOK[x.k].unit;
       for (const it of itemsFor(x).slice(0, 3)) {
         const part = partFor(it, x.n);
@@ -1310,7 +1206,6 @@ function normalize(s) {
         '<div class="r-v">' + t.value + ' / ' + t.total + ' ' + esc(t.unit) + '</div></div>').join('') + '</div>';
     }
     if (s.score) h += '<p class="sub" style="margin-top:10px">最近模考 ' + md(s.score.date) + (s.score.label ? '（' + esc(s.score.label) + '）' : '') + '：' + (s.score.o === null ? '只记了部分科目' : '总分 <b>' + s.score.o.toFixed(1) + '</b>') + '</p>';
-    if (o.mm) h += '<p class="sub">墨墨今日 ' + o.mm.finished + ' / ' + o.mm.total + ' 词 · 学习 ' + Math.round(o.mm.ms / 60000) + ' 分钟</p>';
     if (o.acts) h += '<div class="bd-acts">' + o.acts + '</div>';
     return h + '</section>';
   }
@@ -1328,7 +1223,7 @@ function normalize(s) {
           acts = '<button class="btn" data-act="renStart">改名字</button>' + (profiles.list.length > 1 ? '<button class="btn danger" data-act="delProfile">' + (delArmed === 'profile' ? '再点一次，删除「' + esc(p.name) + '」的全部记录' : '删除这个使用者') + '</button>' : '');
         }
       }
-      return buddyCard(p.name, buildSummary(me ? state : loadOf(p.id), today), { me, acts, mm: SIM ? null : mmToday(p.id) });
+      return buddyCard(p.name, buildSummary(me ? state : loadOf(p.id), today), { me, acts });
     }).join('') + '</div>';
     if (!SIM) {
       h += '<h2 class="sec">添加使用者</h2><form class="card form" id="add-form" novalidate><p class="sub full">和别人共用这台设备时，给每人建一个使用者：打卡记录、成绩、计划日期各管各的。在上面的卡片里切换，顶部会显示当前是谁。</p>' +
@@ -1361,7 +1256,6 @@ function normalize(s) {
     const items = lib.items.filter(it => it.book === b.k);
     let h = '<div class="bk" id="bk-' + b.k + '"><div class="bk-h"><b>' + esc(b.name) + '</b>' + (b.type ? '<span class="chip">' + esc(b.type) + '</span>' : '') + (soon ? '<span class="chip cur">这周要用</span>' : '') + '</div>' + (b.note ? '<p class="sub">' + esc(b.note) + '</p>' : '');
     if (items.length) h += '<ul class="items">' + items.map(itemRow).join('') + '</ul>';
-    if (b.k === 'momo') return h + (SIM ? '' : '<div class="bk-acts"><a class="link" href="#settings/momo">' + (mmLoad() ? '已绑定，查看同步情况' : '绑定墨墨，自动同步背词进度') + '</a></div>') + '</div>';
     if (b.type === 'App' || SIM) return h + '</div>';
     h += '<div class="bk-acts"><button class="link" data-act="libPick" data-book="' + b.k + '">添加文件</button><button class="link" data-act="biliOpen" data-book="' + b.k + '">添加 B 站视频</button>' +
       (b.q ? '<a class="link" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent(b.q) + '" target="_blank" rel="noopener">去 B 站找视频</a>' : '') + '</div>';
@@ -1740,22 +1634,6 @@ function normalize(s) {
       (cfgError ? '<p class="err full" role="alert">⚠ ' + esc(cfgError) + '</p>' : '') + '</form>';
     h += '<h2 class="sec">外观</h2><div class="card form"><label>主题<select id="cfg-theme" data-chg="theme">' +
       [['auto', '跟随系统'], ['light', '浅色'], ['dark', '深色']].map(o => '<option value="' + o[0] + '"' + (c.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>';
-    const mo = SIM ? null : mmLoad();
-    h += '<h2 class="sec" id="mm-sec">绑定墨墨背单词</h2><div class="card form">';
-    if (SIM) h += '<p class="sub full">预览模式下不能绑定。</p>';
-    else if (mo) {
-      const p = mo.last;
-      h += '<p class="sub full">已绑定' + (many ? '（只对' + whose.slice(0, -1) + '）' : '') + '。' + (p ? '最近一次同步：' + esc(stamp(new Date(p.t).toISOString())) + '，' + (p.date === today ? '今天' : md(p.date)) + '背了 ' + p.finished + ' / ' + p.total + ' 词，学习 ' + Math.round(p.ms / 60000) + ' 分钟。' : '') + '</p>' +
-        '<label class="full chk"><input type="checkbox" data-chg="mmAuto"' + (mo.auto !== false ? ' checked' : '') + '>墨墨当天的单词全部背完，就自动勾上阶段 1、2 学习日的「背单词」任务</label>' +
-        '<div class="act"><button class="btn" data-act="mmRefresh"' + (mmBusy ? ' disabled' : '') + '>' + (mmBusy ? '正在同步…' : '立即同步') + '</button><button class="btn danger" data-act="mmUnbind">解除绑定</button></div>';
-    } else {
-      h += '<p class="sub full">绑定后，「今日」里背单词任务下面会显示墨墨当天背了多少词、学了多久，背完还能自动打勾。凭证只存在这台设备的这个浏览器里，不会导出到备份，也不会给学伴看。</p>' +
-        '<ol class="plain sub full"><li>复制墨墨的开放 API 凭证（token），两种方式任选一种：<br>· 墨墨背单词 App：我的 → 更多设置 → 实验功能 → 开放 API；<br>· App 里找不到的话，在这台设备上点<a class="link" id="mm-web" href="' + MM_TOKEN_URL + '" target="_blank" rel="noopener">网页获取凭证</a>，登录墨墨账号后复制页面上的凭证。页面上内容多也没关系，整段粘贴过来，这里会自己挑出凭证。</li><li>在墨墨里打开自动同步，这里才读得到当天的进度。</li><li>把凭证粘贴到下面，点「绑定」。凭证等于你墨墨账号的钥匙，别发给别人。</li></ol>' +
-        '<form class="full inline-form" id="mm-form" novalidate><input type="password" id="mm-token" autocomplete="off" spellcheck="false" placeholder="粘贴墨墨开放 API 凭证" aria-label="墨墨开放 API 凭证" value="' + esc(mmDraft) + '">' +
-        '<button class="btn primary" type="submit"' + (mmBusy ? ' disabled' : '') + '>' + (mmBusy ? '正在验证…' : '绑定') + '</button></form>';
-    }
-    if (mmErr) h += '<p class="err full" role="alert">⚠ ' + esc(mmErr) + '</p>';
-    h += '</div>';
     h += '<h2 class="sec">备份</h2><div class="card form"><p class="sub full">' + whose + '打卡记录只保存在这台设备的这个浏览器里，清除浏览器数据或换设备都会丢失。建议每两周导出一次备份文件。' +
       (state.lastBackup ? '上次备份：' + esc(stamp(state.lastBackup)) + '。' : '还没有备份过。') + '当前共有 ' + nRec + ' 天记录。</p>' +
       '<div class="act"><button class="btn" type="button" id="exp-btn" data-act="export">导出备份</button><button class="btn" type="button" id="imp-btn" data-act="importPick">导入备份</button>' +
@@ -1875,8 +1753,6 @@ function normalize(s) {
     else if (act === 'renStart') { renaming = true; renError = ''; render(); const i = document.getElementById('ren-name'); if (i) { i.focus(); i.select(); } }
     else if (act === 'renCancel') { renaming = false; renError = ''; render(); }
     else if (act === 'delProfile') { if (delArmed === 'profile') { delArmed = ''; deleteProfile(); } else armDel('profile'); }
-    else if (act === 'mmRefresh') mmRefresh(true);
-    else if (act === 'mmUnbind') { mmStore(null); mmErr = ''; render(); toast('已解除绑定，凭证已从这台设备上删掉'); }
     else if (act === 'libPick') { libPickBook = el.dataset.book; const f = document.getElementById('lib-file'); if (f) { f.value = ''; f.click(); } }
     else if (act === 'biliOpen') { biliFor = el.dataset.book; biliErr = ''; render(); const i = document.getElementById('bili-url'); if (i) i.focus(); }
     else if (act === 'biliCancel') { biliFor = ''; biliErr = ''; render(); }
@@ -1905,7 +1781,6 @@ function normalize(s) {
     else if (k === 'import') readImport(t.files && t.files[0]);
     else if (k === 'libFiles') { const book = libPickBook || 'other'; libPickBook = ''; addFiles(book, Array.from(t.files || [])); }
     else if (k === 'partSel') { const it = curItem(); if (it) location.replace('#view/' + it.id + '/' + t.value); }
-    else if (k === 'mmAuto') { const o = mmLoad(); if (o) { o.auto = t.checked; if (!t.checked) delete o.ticked; mmStore(o); } }
     else if (k && k.indexOf('lib') === 0) {
       const it = lib.items.find(x => x.id === t.dataset.id);
       if (!it) return;
@@ -1935,21 +1810,19 @@ function normalize(s) {
       if (!biliErr) { biliFor = ''; toast('已添加视频'); }
       render();
     }
-    else if (e.target.id === 'mm-form') mmBind(document.getElementById('mm-token').value);
   });
   window.addEventListener('hashchange', () => {
     const prev = route;
     route = parseHash();
     if (route.view === 'calendar' && route.date) calMonth = route.date.slice(0, 7);
-    if (route.view !== 'settings') { pendingImport = null; resetArmed = false; cfgError = ''; mmErr = ''; mmDraft = ''; }
+    if (route.view !== 'settings') { pendingImport = null; resetArmed = false; cfgError = ''; }
     if (route.view !== 'stats') scoreError = '';
     if (route.view !== 'buddy') { renaming = false; renError = ''; profError = ''; }
     if (route.view !== 'library') { biliFor = ''; biliErr = ''; libEdit = ''; }
     if (prev.view !== route.view) delArmed = '';
     vwIn = route.view === 'view' && (prev.view !== 'view' || vwIn);
     render();
-    if (route.view === 'today') mmRefresh(false);
-    const target = route.view === 'library' && route.arg ? document.getElementById('bk-' + route.arg) : route.view === 'settings' && route.arg === 'momo' ? document.getElementById('mm-sec') : null;
+    const target = route.view === 'library' && route.arg ? document.getElementById('bk-' + route.arg) : null;
     if (target) target.scrollIntoView({ block: 'start' });
     else if (prev.view !== route.view) window.scrollTo(0, 0);
     else if (route.view === 'calendar' && window.matchMedia('(max-width: 859px)').matches) {
@@ -1972,7 +1845,6 @@ function normalize(s) {
   function tick() {
     const t = SIM || localToday();
     if (t !== today) { today = t; render(); }
-    if (!document.hidden && route.view === 'today') mmRefresh(false);
   }
   setInterval(tick, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
@@ -1991,7 +1863,6 @@ function normalize(s) {
   }
 
   render();
-  mmRefresh(false);
 })();
 </script>
 </body>
